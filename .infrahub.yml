@@ -6,7 +6,7 @@ queries:
 jinja2_transforms:
   - name: "device_config_transform"
     query: "device_config_query"
-    template_path: "automation/templates/device_config.j2"
+    template_path: "automation/templates/arista.j2"
 
 artifact_definitions:
   - name: "device_configuration"
