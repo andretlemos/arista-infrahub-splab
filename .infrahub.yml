@@ -1,12 +1,12 @@
 ---
 queries:
   - name: "device_config_query"
-    file_path: "queries/device_config.gql"
+    file_path: "automation/queries/device_config.gql"
 
 jinja2_transforms:
   - name: "device_config_transform"
     query: "device_config_query"
-    template_path: "templates/device_config.j2"
+    template_path: "automation/templates/device_config.j2"
 
 artifact_definitions:
   - name: "device_configuration"
