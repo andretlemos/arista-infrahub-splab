@@ -11,7 +11,7 @@ router bgp 65500
    neighbor {{ remote_ip }} remote-as {{ remote_as }}
 {% if session.session_type.value == "internal" %}
    neighbor {{ remote_ip }} update-source Loopback0
-{% if device.name.value.startswith("pe") and ":" in remote_ip %}
+{% if device.name.value.startswith("pe") in remote_ip %}
    neighbor {{ remote_ip }} next-hop-self
 {% endif %}
 {% endif %}
