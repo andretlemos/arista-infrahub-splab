@@ -1,0 +1,28 @@
+[project]
+name = "arista-infrahub-splab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "André Lemos", email = "andretlemos@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ansible>=14.6.0",
+    "ansible-pylibssh>=1.4.0",
+    "infrahub-sdk[ctl]>=1.24.0",
+    "jinja2>=3.1.6",
+    "jq>=1.13.0",
+    "networklab>=26.11",
+    "nornir>=3.6.1",
+    "nornir-infrahub>=1.2.0",
+    "nornir-napalm>=0.6.0",
+    "nornir-utils>=0.2.0",
+]
+
+[project.scripts]
+arista-infrahub-splab = "arista_infrahub_splab:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

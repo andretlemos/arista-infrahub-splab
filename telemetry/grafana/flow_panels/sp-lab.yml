@@ -1,0 +1,761 @@
+datapoint: last
+zoomPanPinch:
+  wheelActivationKeys:
+  - Alt
+cells:
+  link-p1-Ethernet1:
+    dataRef: p1/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: &id002
+      - color: '#3cbd92'
+        level: 0
+      - color: '#3ca9e8'
+        level: 1000000
+      - color: '#f2a93b'
+        level: 10000000
+      - color: '#ee5454'
+        level: 100000000
+    clickActions: &id001
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet1
+  rate-p1-Ethernet1:
+    dataRef: p1/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id001
+  link-p2-Ethernet1:
+    dataRef: p2/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id003
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet1
+  rate-p2-Ethernet1:
+    dataRef: p2/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id003
+  link-p1-Ethernet2:
+    dataRef: p1/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id004
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet2
+  rate-p1-Ethernet2:
+    dataRef: p1/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id004
+  link-p3-Ethernet1:
+    dataRef: p3/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id005
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet1
+  rate-p3-Ethernet1:
+    dataRef: p3/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id005
+  link-p1-Ethernet3:
+    dataRef: p1/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id006
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet3
+  rate-p1-Ethernet3:
+    dataRef: p1/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id006
+  link-p4-Ethernet1:
+    dataRef: p4/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id007
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet1
+  rate-p4-Ethernet1:
+    dataRef: p4/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id007
+  link-p2-Ethernet2:
+    dataRef: p2/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id008
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet2
+  rate-p2-Ethernet2:
+    dataRef: p2/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id008
+  link-p3-Ethernet2:
+    dataRef: p3/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id009
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet2
+  rate-p3-Ethernet2:
+    dataRef: p3/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id009
+  link-p2-Ethernet3:
+    dataRef: p2/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id010
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet3
+  rate-p2-Ethernet3:
+    dataRef: p2/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id010
+  link-p4-Ethernet2:
+    dataRef: p4/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id011
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet2
+  rate-p4-Ethernet2:
+    dataRef: p4/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id011
+  link-p3-Ethernet3:
+    dataRef: p3/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id012
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet3
+  rate-p3-Ethernet3:
+    dataRef: p3/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id012
+  link-p4-Ethernet3:
+    dataRef: p4/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id013
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet3
+  rate-p4-Ethernet3:
+    dataRef: p4/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id013
+  link-p1-Ethernet4:
+    dataRef: p1/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id014
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet4
+  rate-p1-Ethernet4:
+    dataRef: p1/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id014
+  link-pe1-Ethernet1:
+    dataRef: pe1/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id015
+      grafanaVariables:
+        'on':
+          device: pe1
+          interface: Ethernet1
+  rate-pe1-Ethernet1:
+    dataRef: pe1/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id015
+  link-p2-Ethernet4:
+    dataRef: p2/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id016
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet4
+  rate-p2-Ethernet4:
+    dataRef: p2/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id016
+  link-pe1-Ethernet2:
+    dataRef: pe1/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id017
+      grafanaVariables:
+        'on':
+          device: pe1
+          interface: Ethernet2
+  rate-pe1-Ethernet2:
+    dataRef: pe1/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id017
+  link-p1-Ethernet5:
+    dataRef: p1/Ethernet5
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id018
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet5
+  rate-p1-Ethernet5:
+    dataRef: p1/Ethernet5
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id018
+  link-pe2-Ethernet1:
+    dataRef: pe2/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id019
+      grafanaVariables:
+        'on':
+          device: pe2
+          interface: Ethernet1
+  rate-pe2-Ethernet1:
+    dataRef: pe2/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id019
+  link-p2-Ethernet5:
+    dataRef: p2/Ethernet5
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id020
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet5
+  rate-p2-Ethernet5:
+    dataRef: p2/Ethernet5
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id020
+  link-pe2-Ethernet2:
+    dataRef: pe2/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id021
+      grafanaVariables:
+        'on':
+          device: pe2
+          interface: Ethernet2
+  rate-pe2-Ethernet2:
+    dataRef: pe2/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id021
+  link-p3-Ethernet4:
+    dataRef: p3/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id022
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet4
+  rate-p3-Ethernet4:
+    dataRef: p3/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id022
+  link-pe3-Ethernet1:
+    dataRef: pe3/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id023
+      grafanaVariables:
+        'on':
+          device: pe3
+          interface: Ethernet1
+  rate-pe3-Ethernet1:
+    dataRef: pe3/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id023
+  link-p4-Ethernet4:
+    dataRef: p4/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id024
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet4
+  rate-p4-Ethernet4:
+    dataRef: p4/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id024
+  link-pe3-Ethernet2:
+    dataRef: pe3/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id025
+      grafanaVariables:
+        'on':
+          device: pe3
+          interface: Ethernet2
+  rate-pe3-Ethernet2:
+    dataRef: pe3/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id025
+  link-p3-Ethernet5:
+    dataRef: p3/Ethernet5
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id026
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet5
+  rate-p3-Ethernet5:
+    dataRef: p3/Ethernet5
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id026
+  link-pe4-Ethernet1:
+    dataRef: pe4/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id027
+      grafanaVariables:
+        'on':
+          device: pe4
+          interface: Ethernet1
+  rate-pe4-Ethernet1:
+    dataRef: pe4/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id027
+  link-p4-Ethernet5:
+    dataRef: p4/Ethernet5
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id028
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet5
+  rate-p4-Ethernet5:
+    dataRef: p4/Ethernet5
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id028
+  link-pe4-Ethernet2:
+    dataRef: pe4/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id029
+      grafanaVariables:
+        'on':
+          device: pe4
+          interface: Ethernet2
+  rate-pe4-Ethernet2:
+    dataRef: pe4/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id029
+  link-p1-Ethernet6:
+    dataRef: p1/Ethernet6
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id030
+      grafanaVariables:
+        'on':
+          device: p1
+          interface: Ethernet6
+  rate-p1-Ethernet6:
+    dataRef: p1/Ethernet6
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id030
+  link-rr1-Ethernet1:
+    dataRef: rr1/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id031
+      grafanaVariables:
+        'on':
+          device: rr1
+          interface: Ethernet1
+  rate-rr1-Ethernet1:
+    dataRef: rr1/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id031
+  link-p3-Ethernet6:
+    dataRef: p3/Ethernet6
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id032
+      grafanaVariables:
+        'on':
+          device: p3
+          interface: Ethernet6
+  rate-p3-Ethernet6:
+    dataRef: p3/Ethernet6
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id032
+  link-rr1-Ethernet2:
+    dataRef: rr1/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id033
+      grafanaVariables:
+        'on':
+          device: rr1
+          interface: Ethernet2
+  rate-rr1-Ethernet2:
+    dataRef: rr1/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id033
+  link-p2-Ethernet6:
+    dataRef: p2/Ethernet6
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id034
+      grafanaVariables:
+        'on':
+          device: p2
+          interface: Ethernet6
+  rate-p2-Ethernet6:
+    dataRef: p2/Ethernet6
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id034
+  link-rr2-Ethernet1:
+    dataRef: rr2/Ethernet1
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id035
+      grafanaVariables:
+        'on':
+          device: rr2
+          interface: Ethernet1
+  rate-rr2-Ethernet1:
+    dataRef: rr2/Ethernet1
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id035
+  link-p4-Ethernet6:
+    dataRef: p4/Ethernet6
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id036
+      grafanaVariables:
+        'on':
+          device: p4
+          interface: Ethernet6
+  rate-p4-Ethernet6:
+    dataRef: p4/Ethernet6
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id036
+  link-rr2-Ethernet2:
+    dataRef: rr2/Ethernet2
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id037
+      grafanaVariables:
+        'on':
+          device: rr2
+          interface: Ethernet2
+  rate-rr2-Ethernet2:
+    dataRef: rr2/Ethernet2
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id037
+  link-pe1-Ethernet3:
+    dataRef: pe1/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id038
+      grafanaVariables:
+        'on':
+          device: pe1
+          interface: Ethernet3
+  rate-pe1-Ethernet3:
+    dataRef: pe1/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id038
+  link-pe2-Ethernet3:
+    dataRef: pe2/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id039
+      grafanaVariables:
+        'on':
+          device: pe2
+          interface: Ethernet3
+  rate-pe2-Ethernet3:
+    dataRef: pe2/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id039
+  link-pe3-Ethernet3:
+    dataRef: pe3/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id040
+      grafanaVariables:
+        'on':
+          device: pe3
+          interface: Ethernet3
+  rate-pe3-Ethernet3:
+    dataRef: pe3/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id040
+  link-pe4-Ethernet3:
+    dataRef: pe4/Ethernet3
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id041
+      grafanaVariables:
+        'on':
+          device: pe4
+          interface: Ethernet3
+  rate-pe4-Ethernet3:
+    dataRef: pe4/Ethernet3
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id041
+  link-pe1-Ethernet4:
+    dataRef: pe1/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id042
+      grafanaVariables:
+        'on':
+          device: pe1
+          interface: Ethernet4
+  rate-pe1-Ethernet4:
+    dataRef: pe1/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id042
+  link-pe2-Ethernet4:
+    dataRef: pe2/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id043
+      grafanaVariables:
+        'on':
+          device: pe2
+          interface: Ethernet4
+  rate-pe2-Ethernet4:
+    dataRef: pe2/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id043
+  link-pe3-Ethernet4:
+    dataRef: pe3/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id044
+      grafanaVariables:
+        'on':
+          device: pe3
+          interface: Ethernet4
+  rate-pe3-Ethernet4:
+    dataRef: pe3/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id044
+  link-pe4-Ethernet4:
+    dataRef: pe4/Ethernet4
+    strokeColor:
+      gradientMode: none
+      thresholds: *id002
+    clickActions: &id045
+      grafanaVariables:
+        'on':
+          device: pe4
+          interface: Ethernet4
+  rate-pe4-Ethernet4:
+    dataRef: pe4/Ethernet4
+    label:
+      separator: space
+      units: bps
+      decimalPoints: 1
+    clickActions: *id045

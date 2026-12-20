@@ -1,0 +1,627 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamIPAddress
+  data:
+  - address: 172.20.20.11/24
+    description: p1 Management0
+    interface:
+    - p1
+    - Management0
+  - address: 10.0.0.11/32
+    description: p1 Loopback0
+    interface:
+    - p1
+    - Loopback0
+  - address: 3fff:10:0:b::1/64
+    description: p1 Loopback0 IPv6
+    interface:
+    - p1
+    - Loopback0
+  - address: 172.20.20.12/24
+    description: p2 Management0
+    interface:
+    - p2
+    - Management0
+  - address: 10.0.0.12/32
+    description: p2 Loopback0
+    interface:
+    - p2
+    - Loopback0
+  - address: 3fff:10:0:c::1/64
+    description: p2 Loopback0 IPv6
+    interface:
+    - p2
+    - Loopback0
+  - address: 172.20.20.13/24
+    description: p3 Management0
+    interface:
+    - p3
+    - Management0
+  - address: 10.0.0.13/32
+    description: p3 Loopback0
+    interface:
+    - p3
+    - Loopback0
+  - address: 3fff:10:0:d::1/64
+    description: p3 Loopback0 IPv6
+    interface:
+    - p3
+    - Loopback0
+  - address: 172.20.20.14/24
+    description: p4 Management0
+    interface:
+    - p4
+    - Management0
+  - address: 10.0.0.14/32
+    description: p4 Loopback0
+    interface:
+    - p4
+    - Loopback0
+  - address: 3fff:10:0:e::1/64
+    description: p4 Loopback0 IPv6
+    interface:
+    - p4
+    - Loopback0
+  - address: 172.20.20.21/24
+    description: pe1 Management0
+    interface:
+    - pe1
+    - Management0
+  - address: 10.0.0.21/32
+    description: pe1 Loopback0
+    interface:
+    - pe1
+    - Loopback0
+  - address: 3fff:10:0:15::1/64
+    description: pe1 Loopback0 IPv6
+    interface:
+    - pe1
+    - Loopback0
+  - address: 172.20.20.22/24
+    description: pe2 Management0
+    interface:
+    - pe2
+    - Management0
+  - address: 10.0.0.22/32
+    description: pe2 Loopback0
+    interface:
+    - pe2
+    - Loopback0
+  - address: 3fff:10:0:16::1/64
+    description: pe2 Loopback0 IPv6
+    interface:
+    - pe2
+    - Loopback0
+  - address: 172.20.20.23/24
+    description: pe3 Management0
+    interface:
+    - pe3
+    - Management0
+  - address: 10.0.0.23/32
+    description: pe3 Loopback0
+    interface:
+    - pe3
+    - Loopback0
+  - address: 3fff:10:0:17::1/64
+    description: pe3 Loopback0 IPv6
+    interface:
+    - pe3
+    - Loopback0
+  - address: 172.20.20.24/24
+    description: pe4 Management0
+    interface:
+    - pe4
+    - Management0
+  - address: 10.0.0.24/32
+    description: pe4 Loopback0
+    interface:
+    - pe4
+    - Loopback0
+  - address: 3fff:10:0:18::1/64
+    description: pe4 Loopback0 IPv6
+    interface:
+    - pe4
+    - Loopback0
+  - address: 172.20.20.31/24
+    description: rr1 Management0
+    interface:
+    - rr1
+    - Management0
+  - address: 10.0.0.31/32
+    description: rr1 Loopback0
+    interface:
+    - rr1
+    - Loopback0
+  - address: 3fff:10:0:1f::1/64
+    description: rr1 Loopback0 IPv6
+    interface:
+    - rr1
+    - Loopback0
+  - address: 172.20.20.32/24
+    description: rr2 Management0
+    interface:
+    - rr2
+    - Management0
+  - address: 10.0.0.32/32
+    description: rr2 Loopback0
+    interface:
+    - rr2
+    - Loopback0
+  - address: 3fff:10:0:20::1/64
+    description: rr2 Loopback0 IPv6
+    interface:
+    - rr2
+    - Loopback0
+  - address: 10.1.0.1/30
+    description: p1-p2 core
+    interface:
+    - p1
+    - Ethernet1
+  - address: 10.1.0.2/30
+    description: p1-p2 core
+    interface:
+    - p2
+    - Ethernet1
+  - address: 3fff:10:2:1::/127
+    description: p1-p2 core
+    interface:
+    - p1
+    - Ethernet1
+  - address: 3fff:10:2:1::1/127
+    description: p1-p2 core
+    interface:
+    - p2
+    - Ethernet1
+  - address: 10.1.0.5/30
+    description: p1-p3 core
+    interface:
+    - p1
+    - Ethernet2
+  - address: 10.1.0.6/30
+    description: p1-p3 core
+    interface:
+    - p3
+    - Ethernet1
+  - address: 3fff:10:2:2::/127
+    description: p1-p3 core
+    interface:
+    - p1
+    - Ethernet2
+  - address: 3fff:10:2:2::1/127
+    description: p1-p3 core
+    interface:
+    - p3
+    - Ethernet1
+  - address: 10.1.0.9/30
+    description: p1-p4 core
+    interface:
+    - p1
+    - Ethernet3
+  - address: 10.1.0.10/30
+    description: p1-p4 core
+    interface:
+    - p4
+    - Ethernet1
+  - address: 3fff:10:2:3::/127
+    description: p1-p4 core
+    interface:
+    - p1
+    - Ethernet3
+  - address: 3fff:10:2:3::1/127
+    description: p1-p4 core
+    interface:
+    - p4
+    - Ethernet1
+  - address: 10.1.0.13/30
+    description: p2-p3 core
+    interface:
+    - p2
+    - Ethernet2
+  - address: 10.1.0.14/30
+    description: p2-p3 core
+    interface:
+    - p3
+    - Ethernet2
+  - address: 3fff:10:2:4::/127
+    description: p2-p3 core
+    interface:
+    - p2
+    - Ethernet2
+  - address: 3fff:10:2:4::1/127
+    description: p2-p3 core
+    interface:
+    - p3
+    - Ethernet2
+  - address: 10.1.0.17/30
+    description: p2-p4 core
+    interface:
+    - p2
+    - Ethernet3
+  - address: 10.1.0.18/30
+    description: p2-p4 core
+    interface:
+    - p4
+    - Ethernet2
+  - address: 3fff:10:2:5::/127
+    description: p2-p4 core
+    interface:
+    - p2
+    - Ethernet3
+  - address: 3fff:10:2:5::1/127
+    description: p2-p4 core
+    interface:
+    - p4
+    - Ethernet2
+  - address: 10.1.0.21/30
+    description: p3-p4 core
+    interface:
+    - p3
+    - Ethernet3
+  - address: 10.1.0.22/30
+    description: p3-p4 core
+    interface:
+    - p4
+    - Ethernet3
+  - address: 3fff:10:2:6::/127
+    description: p3-p4 core
+    interface:
+    - p3
+    - Ethernet3
+  - address: 3fff:10:2:6::1/127
+    description: p3-p4 core
+    interface:
+    - p4
+    - Ethernet3
+  - address: 10.1.0.25/30
+    description: p1-pe1 edge
+    interface:
+    - p1
+    - Ethernet4
+  - address: 10.1.0.26/30
+    description: p1-pe1 edge
+    interface:
+    - pe1
+    - Ethernet1
+  - address: 3fff:10:2:7::/127
+    description: p1-pe1 edge
+    interface:
+    - p1
+    - Ethernet4
+  - address: 3fff:10:2:7::1/127
+    description: p1-pe1 edge
+    interface:
+    - pe1
+    - Ethernet1
+  - address: 10.1.0.29/30
+    description: p2-pe1 edge
+    interface:
+    - p2
+    - Ethernet4
+  - address: 10.1.0.30/30
+    description: p2-pe1 edge
+    interface:
+    - pe1
+    - Ethernet2
+  - address: 3fff:10:2:8::/127
+    description: p2-pe1 edge
+    interface:
+    - p2
+    - Ethernet4
+  - address: 3fff:10:2:8::1/127
+    description: p2-pe1 edge
+    interface:
+    - pe1
+    - Ethernet2
+  - address: 10.1.0.33/30
+    description: p1-pe2 edge
+    interface:
+    - p1
+    - Ethernet5
+  - address: 10.1.0.34/30
+    description: p1-pe2 edge
+    interface:
+    - pe2
+    - Ethernet1
+  - address: 3fff:10:2:9::/127
+    description: p1-pe2 edge
+    interface:
+    - p1
+    - Ethernet5
+  - address: 3fff:10:2:9::1/127
+    description: p1-pe2 edge
+    interface:
+    - pe2
+    - Ethernet1
+  - address: 10.1.0.37/30
+    description: p2-pe2 edge
+    interface:
+    - p2
+    - Ethernet5
+  - address: 10.1.0.38/30
+    description: p2-pe2 edge
+    interface:
+    - pe2
+    - Ethernet2
+  - address: 3fff:10:2:a::/127
+    description: p2-pe2 edge
+    interface:
+    - p2
+    - Ethernet5
+  - address: 3fff:10:2:a::1/127
+    description: p2-pe2 edge
+    interface:
+    - pe2
+    - Ethernet2
+  - address: 10.1.0.41/30
+    description: p3-pe3 edge
+    interface:
+    - p3
+    - Ethernet4
+  - address: 10.1.0.42/30
+    description: p3-pe3 edge
+    interface:
+    - pe3
+    - Ethernet1
+  - address: 3fff:10:2:b::/127
+    description: p3-pe3 edge
+    interface:
+    - p3
+    - Ethernet4
+  - address: 3fff:10:2:b::1/127
+    description: p3-pe3 edge
+    interface:
+    - pe3
+    - Ethernet1
+  - address: 10.1.0.45/30
+    description: p4-pe3 edge
+    interface:
+    - p4
+    - Ethernet4
+  - address: 10.1.0.46/30
+    description: p4-pe3 edge
+    interface:
+    - pe3
+    - Ethernet2
+  - address: 3fff:10:2:c::/127
+    description: p4-pe3 edge
+    interface:
+    - p4
+    - Ethernet4
+  - address: 3fff:10:2:c::1/127
+    description: p4-pe3 edge
+    interface:
+    - pe3
+    - Ethernet2
+  - address: 10.1.0.49/30
+    description: p3-pe4 edge
+    interface:
+    - p3
+    - Ethernet5
+  - address: 10.1.0.50/30
+    description: p3-pe4 edge
+    interface:
+    - pe4
+    - Ethernet1
+  - address: 3fff:10:2:d::/127
+    description: p3-pe4 edge
+    interface:
+    - p3
+    - Ethernet5
+  - address: 3fff:10:2:d::1/127
+    description: p3-pe4 edge
+    interface:
+    - pe4
+    - Ethernet1
+  - address: 10.1.0.53/30
+    description: p4-pe4 edge
+    interface:
+    - p4
+    - Ethernet5
+  - address: 10.1.0.54/30
+    description: p4-pe4 edge
+    interface:
+    - pe4
+    - Ethernet2
+  - address: 3fff:10:2:e::/127
+    description: p4-pe4 edge
+    interface:
+    - p4
+    - Ethernet5
+  - address: 3fff:10:2:e::1/127
+    description: p4-pe4 edge
+    interface:
+    - pe4
+    - Ethernet2
+  - address: 10.1.0.57/30
+    description: rr1-p1 reflector
+    interface:
+    - rr1
+    - Ethernet1
+  - address: 10.1.0.58/30
+    description: rr1-p1 reflector
+    interface:
+    - p1
+    - Ethernet6
+  - address: 3fff:10:2:f::/127
+    description: rr1-p1 reflector
+    interface:
+    - rr1
+    - Ethernet1
+  - address: 3fff:10:2:f::1/127
+    description: rr1-p1 reflector
+    interface:
+    - p1
+    - Ethernet6
+  - address: 10.1.0.61/30
+    description: rr1-p3 reflector
+    interface:
+    - rr1
+    - Ethernet2
+  - address: 10.1.0.62/30
+    description: rr1-p3 reflector
+    interface:
+    - p3
+    - Ethernet6
+  - address: 3fff:10:2:10::/127
+    description: rr1-p3 reflector
+    interface:
+    - rr1
+    - Ethernet2
+  - address: 3fff:10:2:10::1/127
+    description: rr1-p3 reflector
+    interface:
+    - p3
+    - Ethernet6
+  - address: 10.1.0.65/30
+    description: rr2-p2 reflector
+    interface:
+    - rr2
+    - Ethernet1
+  - address: 10.1.0.66/30
+    description: rr2-p2 reflector
+    interface:
+    - p2
+    - Ethernet6
+  - address: 3fff:10:2:11::/127
+    description: rr2-p2 reflector
+    interface:
+    - rr2
+    - Ethernet1
+  - address: 3fff:10:2:11::1/127
+    description: rr2-p2 reflector
+    interface:
+    - p2
+    - Ethernet6
+  - address: 10.1.0.69/30
+    description: rr2-p4 reflector
+    interface:
+    - rr2
+    - Ethernet2
+  - address: 10.1.0.70/30
+    description: rr2-p4 reflector
+    interface:
+    - p4
+    - Ethernet6
+  - address: 3fff:10:2:12::/127
+    description: rr2-p4 reflector
+    interface:
+    - rr2
+    - Ethernet2
+  - address: 3fff:10:2:12::1/127
+    description: rr2-p4 reflector
+    interface:
+    - p4
+    - Ethernet6
+  - address: 10.1.0.74/30
+    description: pe1 to AS65501
+    interface: &id001
+    - pe1
+    - Ethernet3
+  - address: 3fff:10:1:12::2/64
+    description: pe1 to AS65501
+    interface: *id001
+  - address: 3fff:10:2:1::/127
+    description: AS65501 to client1
+  - address: 10.1.0.73/30
+    description: pe1 to AS65501
+  - address: 3fff:10:1:12::1/64
+    description: pe1 to AS65501
+  - address: 3fff:10:2:1::1/127
+    description: AS65501 to client1
+  - address: 3fff:10:2:1::1/64
+    description: AS65501 Loopback0 IPv6
+  - address: 10.2.4.21/24
+    description: pe1 client LAN
+    interface:
+    - pe1
+    - Ethernet4
+  - address: 3fff:10:2:4::15/64
+    description: pe1 client LAN IPv6
+    interface:
+    - pe1
+    - Ethernet4
+  - address: 10.1.0.78/30
+    description: pe2 to AS65502
+    interface: &id002
+    - pe2
+    - Ethernet3
+  - address: 3fff:10:1:13::2/64
+    description: pe2 to AS65502
+    interface: *id002
+  - address: 3fff:10:2:2::/127
+    description: AS65502 to client2
+  - address: 10.1.0.77/30
+    description: pe2 to AS65502
+  - address: 3fff:10:1:13::1/64
+    description: pe2 to AS65502
+  - address: 3fff:10:2:2::1/127
+    description: AS65502 to client2
+  - address: 3fff:10:2:2::1/64
+    description: AS65502 Loopback0 IPv6
+  - address: 10.2.5.22/24
+    description: pe2 client LAN
+    interface:
+    - pe2
+    - Ethernet4
+  - address: 3fff:10:2:5::16/64
+    description: pe2 client LAN IPv6
+    interface:
+    - pe2
+    - Ethernet4
+  - address: 10.1.0.82/30
+    description: pe3 to AS65503
+    interface: &id003
+    - pe3
+    - Ethernet3
+  - address: 3fff:10:1:14::2/64
+    description: pe3 to AS65503
+    interface: *id003
+  - address: 3fff:10:2:3::/127
+    description: AS65503 to client3
+  - address: 10.1.0.81/30
+    description: pe3 to AS65503
+  - address: 3fff:10:1:14::1/64
+    description: pe3 to AS65503
+  - address: 3fff:10:2:3::1/127
+    description: AS65503 to client3
+  - address: 3fff:10:2:3::1/64
+    description: AS65503 Loopback0 IPv6
+  - address: 10.2.6.23/24
+    description: pe3 client LAN
+    interface:
+    - pe3
+    - Ethernet4
+  - address: 3fff:10:2:6::17/64
+    description: pe3 client LAN IPv6
+    interface:
+    - pe3
+    - Ethernet4
+  - address: 10.1.0.86/30
+    description: pe4 to AS65504
+    interface: &id004
+    - pe4
+    - Ethernet3
+  - address: 3fff:10:1:15::2/64
+    description: pe4 to AS65504
+    interface: *id004
+  - address: 3fff:10:2:4::/127
+    description: AS65504 to client4
+  - address: 10.1.0.85/30
+    description: pe4 to AS65504
+  - address: 3fff:10:1:15::1/64
+    description: pe4 to AS65504
+  - address: 3fff:10:2:4::1/127
+    description: AS65504 to client4
+  - address: 3fff:10:2:4::1/64
+    description: AS65504 Loopback0 IPv6
+  - address: 10.2.7.24/24
+    description: pe4 client LAN
+    interface:
+    - pe4
+    - Ethernet4
+  - address: 3fff:10:2:7::18/64
+    description: pe4 client LAN IPv6
+    interface:
+    - pe4
+    - Ethernet4

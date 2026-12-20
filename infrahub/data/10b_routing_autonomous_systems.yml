@@ -1,0 +1,73 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingAutonomousSystem
+  data:
+  - name: AS65500
+    asn: 65500
+    description: Containerlab service provider AS
+    organization: Arista SP Lab
+    location: sp-lab
+    devices:
+    - p1
+    - p2
+    - p3
+    - p4
+    - pe1
+    - pe2
+    - pe3
+    - pe4
+    - rr1
+    - rr2
+  - name: AS65501
+    asn: 65501
+    description: Customer AS 65501
+    organization: Arista SP Lab
+    received_prefixes:
+    - - default
+      - 10.2.1.0/24
+    - - default
+      - 10.1.0.72/31
+    - - default
+      - 3fff:10:2:1::/64
+    - - default
+      - 3fff:10:1:12::/127
+  - name: AS65502
+    asn: 65502
+    description: Customer AS 65502
+    organization: Arista SP Lab
+    received_prefixes:
+    - - default
+      - 10.2.2.0/24
+    - - default
+      - 10.1.0.74/31
+    - - default
+      - 3fff:10:2:2::/64
+    - - default
+      - 3fff:10:1:13::/127
+  - name: AS65503
+    asn: 65503
+    description: Customer AS 65503
+    organization: Arista SP Lab
+    received_prefixes:
+    - - default
+      - 10.2.3.0/24
+    - - default
+      - 10.1.0.76/31
+    - - default
+      - 3fff:10:2:3::/64
+    - - default
+      - 3fff:10:1:14::/127
+  - name: AS65504
+    asn: 65504
+    description: Customer AS 65504
+    organization: Arista SP Lab
+    received_prefixes:
+    - - default
+      - 10.2.4.0/24
+    - - default
+      - 10.1.0.78/31
+    - - default
+      - 3fff:10:2:4::/64
+    - - default
+      - 3fff:10:1:15::/127

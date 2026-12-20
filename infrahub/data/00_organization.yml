@@ -1,0 +1,6 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: OrganizationProvider
+  data:
+  - name: Arista SP Lab

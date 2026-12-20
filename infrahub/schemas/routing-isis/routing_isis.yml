@@ -1,0 +1,116 @@
+---
+version: "1.0"
+
+nodes:
+  - name: ISIS
+    namespace: Routing
+    description: IS-IS routing protocol instance
+    label: IS-IS
+    icon: carbon:router
+    include_in_menu: true
+    inherit_from:
+      - RoutingProtocol
+    human_friendly_id:
+      - description__value
+    display_label: description__value
+    attributes:
+      - name: instance_name
+        kind: Text
+        unique: false
+        optional: false
+      - name: net
+        kind: Text
+        unique: true
+        optional: false
+        description: ISO Network Entity Title
+      - name: is_type
+        kind: Dropdown
+        choices:
+          - name: level-1
+            label: Level-1
+          - name: level-2
+            label: Level-2
+          - name: level-1-2
+            label: Level-1-2
+        optional: false
+        default_value: level-2
+      - name: metric_style
+        kind: Dropdown
+        choices:
+          - name: narrow
+            label: Narrow
+          - name: wide
+            label: Wide
+        optional: false
+        default_value: wide
+    relationships:
+      - name: router_id
+        peer: IpamIPAddress
+        kind: Attribute
+        cardinality: one
+        optional: false
+      - name: interfaces
+        peer: RoutingISISInterface
+        kind: Component
+        cardinality: many
+        optional: true
+
+  - name: ISISInterface
+    namespace: Routing
+    description: IS-IS settings applied to an interface
+    label: IS-IS Interface
+    icon: carbon:network-interface
+    include_in_menu: true
+    uniqueness_constraints:
+      - [isis, interface]
+    human_friendly_id:
+      - name__value
+    display_label: name__value
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: network_type
+        kind: Dropdown
+        choices:
+          - name: point-to-point
+            label: Point-to-point
+          - name: broadcast
+            label: Broadcast
+        optional: false
+        default_value: point-to-point
+      - name: circuit_type
+        kind: Dropdown
+        choices:
+          - name: level-1
+            label: Level-1
+          - name: level-2
+            label: Level-2
+          - name: level-1-2
+            label: Level-1-2
+        optional: false
+        default_value: level-2
+      - name: metric
+        kind: Number
+        optional: false
+        default_value: 10
+      - name: passive
+        kind: Checkbox
+        optional: false
+        default_value: false
+      - name: bfd
+        kind: Checkbox
+        optional: false
+        default_value: true
+    relationships:
+      - name: isis
+        peer: RoutingISIS
+        kind: Parent
+        cardinality: one
+        optional: false
+      - name: interface
+        peer: InterfaceLayer3
+        kind: Attribute
+        cardinality: one
+        optional: false

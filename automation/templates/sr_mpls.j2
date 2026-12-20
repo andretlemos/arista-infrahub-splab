@@ -1,0 +1,7 @@
+{% if sr_mpls and sr_mpls.enabled.value and isis %}
+router isis {{ isis.instance_name.value }}
+   segment-routing mpls
+     no shutdown
+  prefix-segment {{ isis.router_id.node.address.value.split('/')[0] }}/32 index {{ sr_mpls.segment_index.value }}
+!
+{% endif %}

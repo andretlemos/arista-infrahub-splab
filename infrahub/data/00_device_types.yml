@@ -1,0 +1,11 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimDeviceType
+  data:
+  - name: cEOS
+    description: Containerized EOS lab router
+    part_number: ceos:4.36.0F
+    height: 1
+    full_depth: false
+    manufacturer: Arista

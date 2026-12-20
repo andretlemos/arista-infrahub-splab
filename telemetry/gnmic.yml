@@ -1,0 +1,229 @@
+username: admin
+password: admin
+insecure: true
+port: 6030
+targets:
+  p1:
+  p2:
+  p3:
+  p4:
+  pe1:
+  pe2:
+  pe3:
+  pe4:
+  rr1:
+  rr2:
+subscriptions:
+  bgp_neighbors:
+    paths:
+      - /network-instances/network-instance[name=default]/protocols/protocol[name=BGP]/bgp/neighbors
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  cpu:
+    paths:
+      - components/component/cpu
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  cpu_load_avg:
+    paths:
+      - eos_native:/Kernel/sysinfo
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+
+  processes:
+    paths:
+      - system/processes/process/state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 15s
+
+  memory:
+    paths:
+      - components/component/state/memory/
+      - system/memory/kernel/state
+      - system/memory/state
+
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  intf_ctrs:
+    paths:
+      - /interfaces/interface[name=*]/state/counters
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  intf_admin_state:
+    paths:
+      - /interfaces/interface[name=*]/state/admin-status
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  intf_oper_state:
+    paths:
+      - /interfaces/interface[name=*]/state/oper-status
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  intf_config:
+    paths:
+      - interfaces/interface/subinterfaces/subinterface/ipv4/addresses/address/config
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+  show_ver:
+    paths:
+    - eos_native:/Eos/image
+    mode: stream
+    stream-mode: sample
+    sample-interval: 60s
+
+  boot_time:
+    paths:
+    - system/state/boot-time
+    mode: stream
+    stream-mode: sample
+    sample-interval: 60s
+
+  hardware:
+    paths:
+    - components/component/state
+    - eos_native:/Sysdb/hardware/entmib
+    mode: stream
+    stream-mode: sample
+    sample-interval: 60s
+
+  isis_adjacencies:
+    paths:
+      - /network-instances/network-instance[name=default]/protocols/protocol[name=EVPN_UNDERLAY]/isis
+    mode: stream
+    stream-mode: sample
+    sample-interval: 10s
+
+  mac_table:
+    paths:
+      - network-instances/network-instance[name=default]/fdb/mac-table/entries/entry
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  arp:
+    paths:
+      - /interfaces/interface/subinterfaces/subinterface/ipv4/neighbors/neighbor
+    mode: stream
+    stream-mode: sample
+    sample-interval: 30s
+
+  conn_mon:
+    paths:
+      - arista/connectivity-monitor/clients/client
+    mode: stream
+    stream-mode: sample
+    sample-interval: 10s
+
+
+
+outputs:
+  prometheus:
+    type: prometheus
+    listen: :9091
+    path: /metrics
+    strings-as-labels: true
+    expiration: 60s
+    append-subscription-name: true    
+    override-timestamps: true
+    export-timestamps: true
+    debug: false
+    event-processors:
+      - extract-vlan-id
+      - drop-gr
+      - trim-prefixes
+      - bounce-map
+      - bgp-state-map
+      - eos-version
+
+processors:
+  extract-vlan-id:
+    event-extract-tags:
+      value-names:
+        - ".*vlanConfig/(?P<vlan_id>\\d+)/.*"
+  eos-version:
+    event-strings:
+      value-names:
+        - ".*version$"
+        - ".*arch$"
+      transforms:
+        - replace:
+            apply-on: "value"
+            old: "EOS"
+            new: "eos"
+    # event-to-tag:
+    #   value-names:
+    #     - ".*version$"
+    #     - ".*arch$"
+  trim-prefixes:
+    event-strings:
+      value-names:
+        - ".*"
+      transforms:
+        - path-base:
+            apply-on: "name"
+  bounce-map:
+    event-strings:
+      value-names:
+        - oper-status
+        - admin-status
+      transforms:
+        - replace:
+            apply-on: "value"
+            old: "UP"
+            new: "1"
+        - replace:
+            apply-on: "value"
+            old: "DOWN"
+            new: "0"
+  bgp-state-map:
+    event-strings:
+      value-names:
+        - session-state
+      transforms:
+        - replace:
+            apply-on: "value"
+            old: "IDLE"
+            new: "0"
+        - replace:
+            apply-on: "value"
+            old: "CONNECT"
+            new: "1"
+        - replace:
+            apply-on: "value"
+            old: "ACTIVE"
+            new: "2"
+        - replace:
+            apply-on: "value"
+            old: "OPENSENT"
+            new: "3"
+        - replace:
+            apply-on: "value"
+            old: "OPENCONFIRM"
+            new: "4"
+        - replace:
+            apply-on: "value"
+            old: "ESTABLISHED"
+            new: "5"
+  # Need this processor, otherwise trim-prefixes will cause name collision and overwrite the pfxRcd
+  # metrics to 0
+  drop-gr:
+    event-delete:
+      value-names:
+        - ".*graceful-restart.*"

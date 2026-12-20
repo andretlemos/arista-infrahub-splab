@@ -1,0 +1,55 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: InterfaceVirtual
+  data:
+  - device: p1
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: p2
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: p3
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: p4
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: pe1
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: pe2
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: pe3
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: pe4
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: rr1
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false
+  - device: rr2
+    name: Loopback0
+    role: core
+    status: active
+    mpls_enabled: false

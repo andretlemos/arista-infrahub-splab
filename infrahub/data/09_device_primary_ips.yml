@@ -1,0 +1,85 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimDevice
+  data:
+  - name: p1
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.11/32
+    oob_ip:
+    - default
+    - 172.20.20.11/24
+  - name: p2
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.12/32
+    oob_ip:
+    - default
+    - 172.20.20.12/24
+  - name: p3
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.13/32
+    oob_ip:
+    - default
+    - 172.20.20.13/24
+  - name: p4
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.14/32
+    oob_ip:
+    - default
+    - 172.20.20.14/24
+  - name: pe1
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.21/32
+    oob_ip:
+    - default
+    - 172.20.20.21/24
+  - name: pe2
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.22/32
+    oob_ip:
+    - default
+    - 172.20.20.22/24
+  - name: pe3
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.23/32
+    oob_ip:
+    - default
+    - 172.20.20.23/24
+  - name: pe4
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.24/32
+    oob_ip:
+    - default
+    - 172.20.20.24/24
+  - name: rr1
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.31/32
+    oob_ip:
+    - default
+    - 172.20.20.31/24
+  - name: rr2
+    location: sp-lab
+    primary_address:
+    - default
+    - 10.0.0.32/32
+    oob_ip:
+    - default
+    - 172.20.20.32/24

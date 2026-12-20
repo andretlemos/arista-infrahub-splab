@@ -1,0 +1,7 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamVRF
+  data:
+  - name: default
+    description: Global Underlay / Default VRF

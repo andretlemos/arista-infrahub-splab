@@ -1,0 +1,115 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingISIS
+  data:
+  - device: p1
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: p1-isis-core
+    net: 49.0001.0102.5500.0011.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.11/32
+  - device: p2
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: p2-isis-core
+    net: 49.0001.0102.5500.0012.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.12/32
+  - device: p3
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: p3-isis-core
+    net: 49.0001.0102.5500.0013.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.13/32
+  - device: p4
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: p4-isis-core
+    net: 49.0001.0102.5500.0014.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.14/32
+  - device: pe1
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: pe1-isis-core
+    net: 49.0001.0102.5500.0021.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.21/32
+  - device: pe2
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: pe2-isis-core
+    net: 49.0001.0102.5500.0022.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.22/32
+  - device: pe3
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: pe3-isis-core
+    net: 49.0001.0102.5500.0023.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.23/32
+  - device: pe4
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: pe4-isis-core
+    net: 49.0001.0102.5500.0024.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.24/32
+  - device: rr1
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: rr1-isis-core
+    net: 49.0001.0102.5500.0031.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.31/32
+  - device: rr2
+    vrf: default
+    status: active
+    instance_name: CORE
+    description: rr2-isis-core
+    net: 49.0001.0102.5500.0032.00
+    is_type: level-2
+    metric_style: wide
+    router_id:
+    - default
+    - 10.0.0.32/32

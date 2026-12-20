@@ -1,0 +1,75 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimDevice
+  data:
+  - name: p1
+    description: Core P Router
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: p2
+    description: Core P Router
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: p3
+    description: Core P Router
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: p4
+    description: Core P Router
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: pe1
+    description: Provider Edge Router
+    status: active
+    role: edge
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: pe2
+    description: Provider Edge Router
+    status: active
+    role: edge
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: pe3
+    description: Provider Edge Router
+    status: active
+    role: edge
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: pe4
+    description: Provider Edge Router
+    status: active
+    role: edge
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: rr1
+    description: Route Reflector
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS
+  - name: rr2
+    description: Route Reflector
+    status: active
+    role: core
+    location: sp-lab
+    device_type: cEOS
+    platform: EOS

@@ -1,0 +1,13 @@
+{% set device = data.DcimDevice.edges[0].node %}
+{% set isis = data.RoutingISIS.edges[0].node if data.RoutingISIS.edges else none %}
+{% set sr_mpls = data.RoutingSRMPLS.edges[0].node if data.RoutingSRMPLS.edges else none %}
+{% set bgp_edges = data.RoutingBGPSession.edges if data.RoutingBGPSession else [] %}
+
+{% include "basic.j2" %}
+!
+{% include "isis_mpls.j2" %}
+!
+{% include "sr_mpls.j2" %}
+!
+{% include "bgp.j2" %}
+!

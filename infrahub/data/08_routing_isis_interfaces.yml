@@ -1,0 +1,465 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingISISInterface
+  data:
+  - name: p1-Loopback0-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: p2-Loopback0-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: p3-Loopback0-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: p4-Loopback0-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: pe1-Loopback0-CORE
+    isis: pe1-isis-core
+    interface:
+    - pe1
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: pe2-Loopback0-CORE
+    isis: pe2-isis-core
+    interface:
+    - pe2
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: pe3-Loopback0-CORE
+    isis: pe3-isis-core
+    interface:
+    - pe3
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: pe4-Loopback0-CORE
+    isis: pe4-isis-core
+    interface:
+    - pe4
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: rr1-Loopback0-CORE
+    isis: rr1-isis-core
+    interface:
+    - rr1
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: rr2-Loopback0-CORE
+    isis: rr2-isis-core
+    interface:
+    - rr2
+    - Loopback0
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 0
+    passive: true
+    bfd: false
+  - name: p1-Ethernet1-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet1-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p1-Ethernet2-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet1-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p1-Ethernet3-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet3
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet1-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet2-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet2-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet3-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet3
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet2-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet3-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet3
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet3-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet3
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p1-Ethernet4-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet4
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe1-Ethernet1-CORE
+    isis: pe1-isis-core
+    interface:
+    - pe1
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet4-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet4
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe1-Ethernet2-CORE
+    isis: pe1-isis-core
+    interface:
+    - pe1
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p1-Ethernet5-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet5
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe2-Ethernet1-CORE
+    isis: pe2-isis-core
+    interface:
+    - pe2
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet5-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet5
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe2-Ethernet2-CORE
+    isis: pe2-isis-core
+    interface:
+    - pe2
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet4-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet4
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe3-Ethernet1-CORE
+    isis: pe3-isis-core
+    interface:
+    - pe3
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet4-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet4
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe3-Ethernet2-CORE
+    isis: pe3-isis-core
+    interface:
+    - pe3
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet5-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet5
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe4-Ethernet1-CORE
+    isis: pe4-isis-core
+    interface:
+    - pe4
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet5-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet5
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: pe4-Ethernet2-CORE
+    isis: pe4-isis-core
+    interface:
+    - pe4
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: rr1-Ethernet1-CORE
+    isis: rr1-isis-core
+    interface:
+    - rr1
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p1-Ethernet6-CORE
+    isis: p1-isis-core
+    interface:
+    - p1
+    - Ethernet6
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: rr1-Ethernet2-CORE
+    isis: rr1-isis-core
+    interface:
+    - rr1
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p3-Ethernet6-CORE
+    isis: p3-isis-core
+    interface:
+    - p3
+    - Ethernet6
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: rr2-Ethernet1-CORE
+    isis: rr2-isis-core
+    interface:
+    - rr2
+    - Ethernet1
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p2-Ethernet6-CORE
+    isis: p2-isis-core
+    interface:
+    - p2
+    - Ethernet6
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: rr2-Ethernet2-CORE
+    isis: rr2-isis-core
+    interface:
+    - rr2
+    - Ethernet2
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true
+  - name: p4-Ethernet6-CORE
+    isis: p4-isis-core
+    interface:
+    - p4
+    - Ethernet6
+    network_type: point-to-point
+    circuit_type: level-2
+    metric: 10
+    passive: false
+    bfd: true

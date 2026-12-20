@@ -1,0 +1,73 @@
+{% if isis %}
+router isis {{ isis.instance_name.value }}
+   net {{ isis.net.value }}
+   is-type {{ isis.is_type.value }}
+{% if isis.router_id and isis.router_id.node %}
+   router-id ipv4 {{ isis.router_id.node.address.value.split('/')[0] }}
+{% endif %}
+   log-adjacency-changes
+   address-family ipv4 unicast      
+   address-family ipv6 unicast      
+      no multi-topology
+{% set ns = namespace(has_cust_v6=false) %}
+{% for edge in bgp_edges %}
+  {% set s = edge.node %}
+  {% if s.role and s.role.value == "customer" and s.remote_as and s.remote_as.node %}
+    {% for pfx_edge in s.remote_as.node.received_prefixes.edges %}
+      {% if ":" in pfx_edge.node.prefix.value %}
+        {% set ns.has_cust_v6 = true %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+{% if ns.has_cust_v6 %}
+      redistribute bgp route-map CUSTOMER-IPV6
+{% endif %}
+   exit
+!
+{% endif %}
+!
+{% for intf_edge in device.interfaces.edges %}
+{% set intf = intf_edge.node %}
+{% set ifname = intf.name.value %}
+{% if ifname != "Management0" %}
+interface {{ ifname }}
+{% if intf.description and intf.description.value %}
+   description {{ intf.description.value }}
+{% endif %}
+{% if ifname.startswith("Ethernet") %}
+   no switchport
+{% endif %}
+{% if intf.ip_addresses %}
+{% for ip_edge in intf.ip_addresses.edges %}
+{% set address = ip_edge.node.address.value %}
+   {{ "ipv6" if ":" in address else "ip" }} address {{ address }}
+{% endfor %}
+{% endif %}
+{% if intf.mpls_enabled is defined and intf.mpls_enabled.value %}
+{% if not ifname.startswith("Loopback") %}
+   mpls ip
+{% endif %}
+{% endif %}
+{% if isis %}
+  {% for isis_edge in isis.interfaces.edges %}
+    {% set isis_if = isis_edge.node %}
+    {% if isis_if.interface.node.name.value == ifname %}
+   isis enable {{ isis.instance_name.value }}
+   isis circuit-type {{ isis_if.circuit_type.value }}
+      {% if not isis_if.passive.value %}
+   isis network {{ isis_if.network_type.value }}
+   isis metric {{ isis_if.metric.value }}
+        {% if isis_if.bfd.value %}
+   isis bfd
+        {% endif %}
+      {% else %}
+   isis passive
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+   no shutdown
+!
+{% endif %}
+{% endfor %}

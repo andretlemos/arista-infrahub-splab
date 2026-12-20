@@ -1,0 +1,113 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamPrefix
+  data:
+  - prefix: 172.20.20.0/24
+    description: Containerlab Management
+  - prefix: 10.0.0.0/24
+    description: AS65500 loopbacks
+  - prefix: 10.2.0.0/16
+    description: Customer LAN networks
+  - prefix: 10.1.0.0/16
+    description: AS65500 core, edge and CE P2P
+  - prefix: 3fff:10::/32
+    description: Lab IPv6 global unique prefixes
+  - prefix: 3fff:10:0::/48
+    description: AS65500 IPv6 loopbacks
+  - prefix: 3fff:10:1::/48
+    description: AS65500 IPv6 core and edge links
+  - prefix: 3fff:10:2::/48
+    description: Customer LAN IPv6 networks
+  - prefix: 3fff:10:2:1::/127
+    description: p1-p2 core
+  - prefix: 3fff:10:2:2::/127
+    description: p1-p3 core
+  - prefix: 3fff:10:2:3::/127
+    description: p1-p4 core
+  - prefix: 3fff:10:2:4::/127
+    description: p2-p3 core
+  - prefix: 3fff:10:2:5::/127
+    description: p2-p4 core
+  - prefix: 3fff:10:2:6::/127
+    description: p3-p4 core
+  - prefix: 3fff:10:2:7::/127
+    description: p1-pe1 edge
+  - prefix: 3fff:10:2:8::/127
+    description: p2-pe1 edge
+  - prefix: 3fff:10:2:9::/127
+    description: p1-pe2 edge
+  - prefix: 3fff:10:2:a::/127
+    description: p2-pe2 edge
+  - prefix: 3fff:10:2:b::/127
+    description: p3-pe3 edge
+  - prefix: 3fff:10:2:c::/127
+    description: p4-pe3 edge
+  - prefix: 3fff:10:2:d::/127
+    description: p3-pe4 edge
+  - prefix: 3fff:10:2:e::/127
+    description: p4-pe4 edge
+  - prefix: 3fff:10:2:f::/127
+    description: rr1-p1 reflector
+  - prefix: 3fff:10:2:10::/127
+    description: rr1-p3 reflector
+  - prefix: 3fff:10:2:11::/127
+    description: rr2-p2 reflector
+  - prefix: 3fff:10:2:12::/127
+    description: rr2-p4 reflector
+  - prefix: 3fff:10:1:c::/127
+    description: pe1 to AS65501
+  - prefix: 3fff:10:1:d::/127
+    description: pe2 to AS65502
+  - prefix: 3fff:10:1:e::/127
+    description: pe3 to AS65503
+  - prefix: 3fff:10:1:f::/127
+    description: pe4 to AS65504
+  - prefix: 10.2.1.0/24
+    description: Prefix received from AS65501
+    role: customer
+  - prefix: 10.1.0.72/31
+    description: Prefix received from AS65501
+    role: customer
+  - prefix: 3fff:10:2:1::/64
+    description: Prefix received from AS65501
+    role: customer
+  - prefix: 3fff:10:1:12::/127
+    description: Prefix received from AS65501
+    role: customer
+  - prefix: 10.2.2.0/24
+    description: Prefix received from AS65502
+    role: customer
+  - prefix: 10.1.0.74/31
+    description: Prefix received from AS65502
+    role: customer
+  - prefix: 3fff:10:2:2::/64
+    description: Prefix received from AS65502
+    role: customer
+  - prefix: 3fff:10:1:13::/127
+    description: Prefix received from AS65502
+    role: customer
+  - prefix: 10.2.3.0/24
+    description: Prefix received from AS65503
+    role: customer
+  - prefix: 10.1.0.76/31
+    description: Prefix received from AS65503
+    role: customer
+  - prefix: 3fff:10:2:3::/64
+    description: Prefix received from AS65503
+    role: customer
+  - prefix: 3fff:10:1:14::/127
+    description: Prefix received from AS65503
+    role: customer
+  - prefix: 10.2.4.0/24
+    description: Prefix received from AS65504
+    role: customer
+  - prefix: 10.1.0.78/31
+    description: Prefix received from AS65504
+    role: customer
+  - prefix: 3fff:10:2:4::/64
+    description: Prefix received from AS65504
+    role: customer
+  - prefix: 3fff:10:1:15::/127
+    description: Prefix received from AS65504
+    role: customer

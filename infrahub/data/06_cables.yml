@@ -1,0 +1,131 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimCable
+  data:
+  - label: CBL-AS65500-01
+    status: connected
+    connected_endpoints:
+    - - p1
+      - Ethernet1
+    - - p2
+      - Ethernet1
+  - label: CBL-AS65500-02
+    status: connected
+    connected_endpoints:
+    - - p1
+      - Ethernet2
+    - - p3
+      - Ethernet1
+  - label: CBL-AS65500-03
+    status: connected
+    connected_endpoints:
+    - - p1
+      - Ethernet3
+    - - p4
+      - Ethernet1
+  - label: CBL-AS65500-04
+    status: connected
+    connected_endpoints:
+    - - p2
+      - Ethernet2
+    - - p3
+      - Ethernet2
+  - label: CBL-AS65500-05
+    status: connected
+    connected_endpoints:
+    - - p2
+      - Ethernet3
+    - - p4
+      - Ethernet2
+  - label: CBL-AS65500-06
+    status: connected
+    connected_endpoints:
+    - - p3
+      - Ethernet3
+    - - p4
+      - Ethernet3
+  - label: CBL-AS65500-07
+    status: connected
+    connected_endpoints:
+    - - p1
+      - Ethernet4
+    - - pe1
+      - Ethernet1
+  - label: CBL-AS65500-08
+    status: connected
+    connected_endpoints:
+    - - p2
+      - Ethernet4
+    - - pe1
+      - Ethernet2
+  - label: CBL-AS65500-09
+    status: connected
+    connected_endpoints:
+    - - p1
+      - Ethernet5
+    - - pe2
+      - Ethernet1
+  - label: CBL-AS65500-10
+    status: connected
+    connected_endpoints:
+    - - p2
+      - Ethernet5
+    - - pe2
+      - Ethernet2
+  - label: CBL-AS65500-11
+    status: connected
+    connected_endpoints:
+    - - p3
+      - Ethernet4
+    - - pe3
+      - Ethernet1
+  - label: CBL-AS65500-12
+    status: connected
+    connected_endpoints:
+    - - p4
+      - Ethernet4
+    - - pe3
+      - Ethernet2
+  - label: CBL-AS65500-13
+    status: connected
+    connected_endpoints:
+    - - p3
+      - Ethernet5
+    - - pe4
+      - Ethernet1
+  - label: CBL-AS65500-14
+    status: connected
+    connected_endpoints:
+    - - p4
+      - Ethernet5
+    - - pe4
+      - Ethernet2
+  - label: CBL-AS65500-15
+    status: connected
+    connected_endpoints:
+    - - rr1
+      - Ethernet1
+    - - p1
+      - Ethernet6
+  - label: CBL-AS65500-16
+    status: connected
+    connected_endpoints:
+    - - rr1
+      - Ethernet2
+    - - p3
+      - Ethernet6
+  - label: CBL-AS65500-17
+    status: connected
+    connected_endpoints:
+    - - rr2
+      - Ethernet1
+    - - p2
+      - Ethernet6
+  - label: CBL-AS65500-18
+    status: connected
+    connected_endpoints:
+    - - rr2
+      - Ethernet2
+    - - p4
+      - Ethernet6

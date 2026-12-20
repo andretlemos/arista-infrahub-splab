@@ -1,0 +1,55 @@
+---
+version: "1.0"
+
+nodes:
+  - name: EVPNService
+    namespace: Routing
+    description: Point-to-point EVPN service over the provider MPLS network
+    label: EVPN Service
+    icon: mdi:lan-connect
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: name__value
+    order_by:
+      - name__value
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+      - name: evi
+        kind: Number
+        unique: true
+        optional: false
+        parameters:
+          min_value: 1
+      - name: route_target
+        kind: Text
+        optional: false
+      - name: endpoint_a_service_id
+        kind: Number
+        optional: false
+        parameters:
+          min_value: 1
+      - name: endpoint_b_service_id
+        kind: Number
+        optional: false
+        parameters:
+          min_value: 1
+    relationships:
+      - name: endpoint_a
+        peer: InterfacePhysical
+        kind: Attribute
+        cardinality: one
+        optional: false
+        identifier: evpn_service__endpoint_a
+      - name: endpoint_b
+        peer: InterfacePhysical
+        kind: Attribute
+        cardinality: one
+        optional: false
+        identifier: evpn_service__endpoint_b

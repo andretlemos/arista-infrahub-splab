@@ -1,0 +1,115 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingSRMPLS
+  data:
+  - device: p1
+    vrf: default
+    status: active
+    description: p1-sr-mpls
+    enabled: true
+    segment_index: 11
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.11/32
+  - device: p2
+    vrf: default
+    status: active
+    description: p2-sr-mpls
+    enabled: true
+    segment_index: 12
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.12/32
+  - device: p3
+    vrf: default
+    status: active
+    description: p3-sr-mpls
+    enabled: true
+    segment_index: 13
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.13/32
+  - device: p4
+    vrf: default
+    status: active
+    description: p4-sr-mpls
+    enabled: true
+    segment_index: 14
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.14/32
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-sr-mpls
+    enabled: true
+    segment_index: 21
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.21/32
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-sr-mpls
+    enabled: true
+    segment_index: 22
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.22/32
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-sr-mpls
+    enabled: true
+    segment_index: 23
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.23/32
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-sr-mpls
+    enabled: true
+    segment_index: 24
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.24/32
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-sr-mpls
+    enabled: true
+    segment_index: 31
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.31/32
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-sr-mpls
+    enabled: true
+    segment_index: 32
+    local_block_start: 16000
+    local_block_end: 23999
+    router_id:
+    - default
+    - 10.0.0.32/32

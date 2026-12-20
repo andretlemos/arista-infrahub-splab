@@ -1,0 +1,21 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingEVPNService
+  data:
+    - name: client1-client3
+      description: EVPN point-to-point service between client1 and client3
+      evi: 101
+      route_target: "65500:101"
+      endpoint_a_service_id: 1
+      endpoint_b_service_id: 2
+      endpoint_a: [pe1, Ethernet4]
+      endpoint_b: [pe3, Ethernet4]
+    - name: client2-client4
+      description: EVPN point-to-point service between client2 and client4
+      evi: 102
+      route_target: "65500:102"
+      endpoint_a_service_id: 1
+      endpoint_b_service_id: 2
+      endpoint_a: [pe2, Ethernet4]
+      endpoint_b: [pe4, Ethernet4]

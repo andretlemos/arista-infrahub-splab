@@ -1,0 +1,725 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: RoutingBGPSession
+  data:
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.31/32
+    remote_ip:
+    - default
+    - 10.0.0.21/32
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:15::1/64
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.31/32
+    remote_ip:
+    - default
+    - 10.0.0.22/32
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:16::1/64
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe3
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.31/32
+    remote_ip:
+    - default
+    - 10.0.0.23/32
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe3-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:17::1/64
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe4
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.31/32
+    remote_ip:
+    - default
+    - 10.0.0.24/32
+  - device: rr1
+    vrf: default
+    status: active
+    description: rr1-to-pe4-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:18::1/64
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.32/32
+    remote_ip:
+    - default
+    - 10.0.0.21/32
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:20::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:15::1/64
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.32/32
+    remote_ip:
+    - default
+    - 10.0.0.22/32
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:20::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:16::1/64
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe3
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.32/32
+    remote_ip:
+    - default
+    - 10.0.0.23/32
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe3-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:20::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:17::1/64
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe4
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.32/32
+    remote_ip:
+    - default
+    - 10.0.0.24/32
+  - device: rr2
+    vrf: default
+    status: active
+    description: rr2-to-pe4-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:20::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:18::1/64
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-AS65501
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65501'
+    - AS65501
+    local_ip:
+    - default
+    - 10.1.0.74/30
+    remote_ip:
+    - default
+    - 10.1.0.73/30
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-AS65501-ipv6
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65501'
+    - AS65501
+    local_ip:
+    - default
+    - 3fff:10:1:12::2/64
+    remote_ip:
+    - default
+    - 3fff:10:1:12::1/64
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-rr1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.21/32
+    remote_ip:
+    - default
+    - 10.0.0.31/32
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-rr1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:15::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-rr2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.21/32
+    remote_ip:
+    - default
+    - 10.0.0.32/32
+  - device: pe1
+    vrf: default
+    status: active
+    description: pe1-to-rr2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:15::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:20::1/64
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-AS65502
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65502'
+    - AS65502
+    local_ip:
+    - default
+    - 10.1.0.78/30
+    remote_ip:
+    - default
+    - 10.1.0.77/30
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-AS65502-ipv6
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65502'
+    - AS65502
+    local_ip:
+    - default
+    - 3fff:10:1:13::2/64
+    remote_ip:
+    - default
+    - 3fff:10:1:13::1/64
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-rr1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.22/32
+    remote_ip:
+    - default
+    - 10.0.0.31/32
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-rr1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:16::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-rr2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.22/32
+    remote_ip:
+    - default
+    - 10.0.0.32/32
+  - device: pe2
+    vrf: default
+    status: active
+    description: pe2-to-rr2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:16::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:20::1/64
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-AS65503
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65503'
+    - AS65503
+    local_ip:
+    - default
+    - 10.1.0.82/30
+    remote_ip:
+    - default
+    - 10.1.0.81/30
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-AS65503-ipv6
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65503'
+    - AS65503
+    local_ip:
+    - default
+    - 3fff:10:1:14::2/64
+    remote_ip:
+    - default
+    - 3fff:10:1:14::1/64
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-rr1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.23/32
+    remote_ip:
+    - default
+    - 10.0.0.31/32
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-rr1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:17::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-rr2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.23/32
+    remote_ip:
+    - default
+    - 10.0.0.32/32
+  - device: pe3
+    vrf: default
+    status: active
+    description: pe3-to-rr2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:17::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:20::1/64
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-AS65504
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65504'
+    - AS65504
+    local_ip:
+    - default
+    - 10.1.0.86/30
+    remote_ip:
+    - default
+    - 10.1.0.85/30
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-AS65504-ipv6
+    session_type: external
+    role: peering
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65504'
+    - AS65504
+    local_ip:
+    - default
+    - 3fff:10:1:15::2/64
+    remote_ip:
+    - default
+    - 3fff:10:1:15::1/64
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-rr1
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.24/32
+    remote_ip:
+    - default
+    - 10.0.0.31/32
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-rr1-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:18::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:1f::1/64
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-rr2
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 10.0.0.24/32
+    remote_ip:
+    - default
+    - 10.0.0.32/32
+  - device: pe4
+    vrf: default
+    status: active
+    description: pe4-to-rr2-ipv6
+    session_type: internal
+    role: backbone
+    local_as:
+    - '65500'
+    - AS65500
+    remote_as:
+    - '65500'
+    - AS65500
+    local_ip:
+    - default
+    - 3fff:10:0:18::1/64
+    remote_ip:
+    - default
+    - 3fff:10:0:20::1/64

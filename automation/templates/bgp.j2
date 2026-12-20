@@ -1,0 +1,63 @@
+{% if bgp_edges %}
+router bgp 65500
+{% if isis and isis.router_id and isis.router_id.node %}
+   router-id {{ isis.router_id.node.address.value.split('/')[0] }}
+{% endif %}
+{% for edge in bgp_edges %}
+{% set session = edge.node %}
+{% set remote_ip = session.remote_ip.node.address.value.split('/')[0] %}
+{% set description = session.description.value or "" %}
+{% set remote_as = session.remote_as.node.asn.value if session.remote_as and session.remote_as.node else (65501 if '65501' in description else 65502 if '65502' in description else 65503 if '65503' in description else 65504 if '65504' in description else 65500) %}
+   neighbor {{ remote_ip }} remote-as {{ remote_as }}
+{% if session.session_type.value == "internal" %}
+   neighbor {{ remote_ip }} update-source Loopback0
+{% if device.name.value.startswith("pe") and ":" in remote_ip %}
+   neighbor {{ remote_ip }} next-hop-self
+{% endif %}
+{% endif %}
+{% if device.name.value.startswith("rr") and session.role.value == "backbone" %}
+   neighbor {{ remote_ip }} route-reflector-client
+{% endif %}
+{% endfor %}
+   !
+   address-family ipv4
+{% for edge in bgp_edges %}
+{% set remote_ip = edge.node.remote_ip.node.address.value.split('/')[0] %}
+{% if ":" not in remote_ip %}
+      neighbor {{ remote_ip }} activate
+{% endif %}
+{% endfor %}
+   !
+   address-family ipv6
+{% for edge in bgp_edges %}
+{% set remote_ip = edge.node.remote_ip.node.address.value.split('/')[0] %}
+{% if ":" in remote_ip %}
+      neighbor {{ remote_ip }} activate
+{% endif %}
+{% endfor %}
+!
+{% endif %}
+!
+{% set ns = namespace(prefixes=[]) %}
+{% for edge in bgp_edges %}
+  {% set session = edge.node %}
+  {% if session.role and session.role.value == "customer" and session.remote_as and session.remote_as.node %}
+    {% for pfx_edge in session.remote_as.node.received_prefixes.edges %}
+      {% set pfx = pfx_edge.node.prefix.value %}
+      {% if ":" in pfx and pfx not in ns.prefixes %}
+        {% set ns.prefixes = ns.prefixes + [pfx] %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+{% if ns.prefixes %}
+ipv6 prefix-list CUSTOMER-IPV6
+{% for prefix in ns.prefixes %}
+   seq {{ loop.index * 10 }} permit {{ prefix }}
+{% endfor %}
+exit
+route-map CUSTOMER-IPV6 permit 10
+   match ipv6 address prefix-list CUSTOMER-IPV6
+exit
+!
+{% endif %}

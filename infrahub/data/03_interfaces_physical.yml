@@ -1,0 +1,275 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: InterfacePhysical
+  data:
+  - device: p1
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: p1
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p1
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p1
+    name: Ethernet3
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p1
+    name: Ethernet4
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p1
+    name: Ethernet5
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p1
+    name: Ethernet6
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: p2
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Ethernet3
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Ethernet4
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Ethernet5
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p2
+    name: Ethernet6
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: p3
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Ethernet3
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Ethernet4
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Ethernet5
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p3
+    name: Ethernet6
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: p4
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Ethernet3
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Ethernet4
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Ethernet5
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: p4
+    name: Ethernet6
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: pe1
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: pe1
+    name: Ethernet1
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe1
+    name: Ethernet2
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe2
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: pe2
+    name: Ethernet1
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe2
+    name: Ethernet2
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe3
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: pe3
+    name: Ethernet1
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe3
+    name: Ethernet2
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe4
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: pe4
+    name: Ethernet1
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe4
+    name: Ethernet2
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: rr1
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: rr1
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: rr1
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: rr2
+    name: Management0
+    role: management
+    status: active
+    mpls_enabled: false
+  - device: rr2
+    name: Ethernet1
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: rr2
+    name: Ethernet2
+    role: core
+    status: active
+    mpls_enabled: true
+  - device: pe1
+    name: Ethernet3
+    role: customer
+    status: active
+    mpls_enabled: false
+  - device: pe1
+    name: Ethernet4
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe2
+    name: Ethernet3
+    role: customer
+    status: active
+    mpls_enabled: false
+  - device: pe2
+    name: Ethernet4
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe3
+    name: Ethernet3
+    role: customer
+    status: active
+    mpls_enabled: false
+  - device: pe3
+    name: Ethernet4
+    role: customer
+    status: active
+    mpls_enabled: true
+  - device: pe4
+    name: Ethernet3
+    role: customer
+    status: active
+    mpls_enabled: false
+  - device: pe4
+    name: Ethernet4
+    role: customer
+    status: active
+    mpls_enabled: true

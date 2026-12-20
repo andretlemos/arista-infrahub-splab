@@ -1,0 +1,247 @@
+{
+  "uid": "sp-lab",
+  "title": "Arista SP Lab | Observability",
+  "description": "OpenConfig telemetry from Arista EOS and syslog from Loki.",
+  "tags": ["arista", "network", "sp-lab"],
+  "timezone": "browser",
+  "editable": true,
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "10s",
+  "time": {"from": "now-1h", "to": "now"},
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "device",
+        "label": "Device",
+        "type": "query",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "query": {"query": "label_values(intf_oper_state_oper_status, source)", "refId": "PrometheusVariableQueryEditor-VariableQuery"},
+        "definition": "label_values(intf_oper_state_oper_status, source)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "sort": 1,
+        "current": {"text": "All", "value": "$__all"}
+      },
+      {
+        "name": "interface",
+        "label": "Interface",
+        "type": "query",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "query": {"query": "label_values(intf_oper_state_oper_status{source=~\"$device\"}, interface_name)", "refId": "PrometheusVariableQueryEditor-VariableQuery"},
+        "definition": "label_values(intf_oper_state_oper_status{source=~\"$device\"}, interface_name)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "sort": 1,
+        "current": {"text": "All", "value": "$__all"}
+      }
+    ]
+  },
+  "annotations": {
+    "list": [{"builtIn": 1, "datasource": {"type": "grafana", "uid": "-- Grafana --"}, "enable": true, "hide": true, "name": "Annotations & Alerts", "type": "dashboard"}]
+  },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Devices reporting",
+      "description": "EOS devices reporting interface state; missing telemetry is not counted as healthy.",
+      "gridPos": {"x": 0, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "count(count by (source) (intf_oper_state_oper_status{source=~\"$device\"}))", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 0, "color": {"mode": "palette-classic"}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 2, "type": "stat", "title": "Ports up",
+      "gridPos": {"x": 4, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(intf_oper_state_oper_status{source=~\"$device\",interface_name=~\"$interface\",oper_status=\"\"} == bool 1)", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "green"}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 3, "type": "stat", "title": "Ports down",
+      "description": "OpenConfig DOWN includes intentionally disabled interfaces.",
+      "gridPos": {"x": 8, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(intf_oper_state_oper_status{source=~\"$device\",interface_name=~\"$interface\",oper_status=\"\"} == bool 0)", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 0, "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 4, "type": "stat", "title": "BGP established",
+      "gridPos": {"x": 12, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(bgp_neighbors_session_state{source=~\"$device\",session_state=\"\"} == bool 5)", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "green"}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 5, "type": "stat", "title": "Average CPU",
+      "description": "Average across reported EOS CPU components. cEOS can report shared host resources.",
+      "gridPos": {"x": 16, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "avg(cpu_instant{source=~\"$device\"})", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "decimals": 1, "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "orange", "value": 70}, {"color": "red", "value": 90}]}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 6, "type": "stat", "title": "Average memory",
+      "description": "Chassis utilized / available memory. cEOS can report shared host resources.",
+      "gridPos": {"x": 20, "y": 0, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "avg(100 * memory_utilized{source=~\"$device\"} / clamp_min(memory_available{source=~\"$device\"}, 1))", "instant": true}],
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "decimals": 1, "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "orange", "value": 70}, {"color": "red", "value": 90}]}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "id": 17, "type": "row", "title": "Fabric", "gridPos": {"x": 0, "y": 4, "w": 24, "h": 1}, "collapsed": false, "panels": []
+    },
+    {
+      "id": 15, "type": "andrewbmchugh-flow-panel", "title": "Network topology | outbound traffic",
+      "description": "Each link half shows outbound traffic from its nearest EOS router. Click a link or its rate to filter device and interface. Gray means no telemetry, not zero traffic.",
+      "gridPos": {"x": 0, "y": 5, "w": 24, "h": 24},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "rate(sp_lab_interface_out_octets_total{interface_name=~\"Ethernet.*\"}[$__rate_interval]) * 8", "legendFormat": "{{source}}/{{interface_name}}"}],
+      "options": {
+        "svg": "${document.baseURI}public/sp-lab/sp-lab.svg",
+        "panelConfig": "${document.baseURI}public/sp-lab/sp-lab.yml",
+        "siteConfig": "",
+        "panZoomEnabled": true,
+        "animationsEnabled": false,
+        "animationControlEnabled": false,
+        "highlighterEnabled": false,
+        "timeSliderEnabled": false,
+        "timeSliderMode": "local",
+        "testDataEnabled": false
+      }
+    },
+    {
+      "id": 7, "type": "table", "title": "Cabled port status",
+      "description": "Containerlab connections joined with live EOS operational status. Links without telemetry are not shown.",
+      "gridPos": {"x": 0, "y": 29, "w": 24, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "instant": true, "format": "table", "expr": "sp_lab_topology_link{source=~\"$device\",interface_name=~\"$interface\"} * on(source, interface_name) group_left() intf_oper_state_oper_status{source=~\"$device\",interface_name=~\"$interface\",oper_status=\"\"}"}],
+      "options": {"showHeader": true, "footer": {"show": false}},
+      "transformations": [{"id": "organize", "options": {"excludeByName": {"Time": true, "__name__": true, "job": true, "instance": true, "subscription_name": true}, "indexByName": {"source": 0, "interface_name": 1, "peer": 2, "peer_interface": 3, "Value": 4}, "renameByName": {"source": "Device", "interface_name": "Port", "peer": "Peer", "peer_interface": "Peer port", "Value": "State"}}}],
+      "fieldConfig": {"defaults": {"custom": {"align": "auto", "filterable": true}}, "overrides": [{"matcher": {"id": "byName", "options": "State"}, "properties": [{"id": "mappings", "value": [{"type": "value", "options": {"0": {"text": "DOWN", "color": "red"}, "1": {"text": "UP", "color": "green"}}}]}, {"id": "custom.cellOptions", "value": {"type": "color-background"}}]}]}
+    },
+    {
+      "id": 18, "type": "stat", "title": "EOS port faceplate",
+      "description": "One tile per reported interface. Unknown states are shown as No data, not UP or DOWN.",
+      "gridPos": {"x": 0, "y": 38, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "intf_oper_state_oper_status{source=~\"$device\",interface_name=~\"$interface\",oper_status=\"\"}", "instant": true, "legendFormat": "{{source}} / {{interface_name}}"}],
+      "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"0": {"text": "DOWN", "color": "red"}, "1": {"text": "UP", "color": "green"}}}], "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}, "overrides": []},
+      "options": {"colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}}
+    },
+    {
+      "id": 19, "type": "row", "title": "Interfaces", "gridPos": {"x": 0, "y": 46, "w": 24, "h": 1}, "collapsed": false, "panels": []
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Inbound throughput",
+      "gridPos": {"x": 0, "y": 47, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "rate(intf_ctrs_in_octets{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval]) * 8", "legendFormat": "{{source}} / {{interface_name}}"}],
+      "fieldConfig": {"defaults": {"unit": "bps", "min": 0, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "Outbound throughput",
+      "gridPos": {"x": 12, "y": 47, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "rate(intf_ctrs_out_octets{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval]) * 8", "legendFormat": "{{source}} / {{interface_name}}"}],
+      "fieldConfig": {"defaults": {"unit": "bps", "min": 0, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "Errors and discards",
+      "description": "Counter rates for the selected ports. EOS only displays counters it exports.",
+      "gridPos": {"x": 0, "y": 55, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "rate(intf_ctrs_in_errors{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / in errors"},
+        {"refId": "B", "expr": "rate(intf_ctrs_out_errors{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / out errors"},
+        {"refId": "C", "expr": "rate(intf_ctrs_in_discards{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / in discards"},
+        {"refId": "D", "expr": "rate(intf_ctrs_out_discards{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / out discards"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "pps", "min": 0, "custom": {"drawStyle": "line", "lineWidth": 2, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 20, "type": "timeseries", "title": "Packet rate",
+      "gridPos": {"x": 12, "y": 55, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "rate(intf_ctrs_in_pkts{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / in"},
+        {"refId": "B", "expr": "rate(intf_ctrs_out_pkts{source=~\"$device\",interface_name=~\"$interface\"}[$__rate_interval])", "legendFormat": "{{source}} / {{interface_name}} / out"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "pps", "min": 0, "custom": {"drawStyle": "line", "lineWidth": 2, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 21, "type": "row", "title": "Routing and resources", "gridPos": {"x": 0, "y": 63, "w": 24, "h": 1}, "collapsed": false, "panels": []
+    },
+    {
+      "id": 13, "type": "table", "title": "BGP neighbor sessions",
+      "description": "Session state is mapped from the OpenConfig BGP state reported by EOS.",
+      "gridPos": {"x": 0, "y": 64, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "instant": true, "format": "table", "expr": "bgp_neighbors_session_state{source=~\"$device\",session_state=\"\"}"}],
+      "options": {"showHeader": true, "footer": {"show": false}},
+      "transformations": [{"id": "organize", "options": {"excludeByName": {"Time": true, "__name__": true, "job": true, "instance": true, "network_instance_name": true, "protocol_identifier": true, "protocol_name": true, "subscription_name": true}, "indexByName": {"source": 0, "neighbor_neighbor_address": 1, "Value": 2}, "renameByName": {"source": "Device", "neighbor_neighbor_address": "Neighbor", "Value": "State"}}}],
+      "fieldConfig": {"defaults": {"custom": {"align": "auto", "filterable": true}}, "overrides": [{"matcher": {"id": "byName", "options": "State"}, "properties": [{"id": "mappings", "value": [{"type": "value", "options": {"0": {"text": "IDLE", "color": "red"}, "1": {"text": "CONNECT", "color": "orange"}, "2": {"text": "ACTIVE", "color": "orange"}, "3": {"text": "OPENSENT", "color": "orange"}, "4": {"text": "OPENCONFIRM", "color": "orange"}, "5": {"text": "ESTABLISHED", "color": "green"}}}]}, {"id": "custom.cellOptions", "value": {"type": "color-background"}}]}]}
+    },
+    {
+      "id": 22, "type": "timeseries", "title": "BGP received prefixes",
+      "description": "Received prefixes per neighbor and address family, as reported by EOS.",
+      "gridPos": {"x": 12, "y": 64, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "bgp_neighbors_received{source=~\"$device\",afi_safi_afi_safi_name!=\"\"}", "legendFormat": "{{source}} / {{neighbor_neighbor_address}} / {{afi_safi_afi_safi_name}}"}],
+      "fieldConfig": {"defaults": {"unit": "none", "min": 0, "custom": {"drawStyle": "line", "lineWidth": 2, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 11, "type": "timeseries", "title": "CPU utilization",
+      "description": "Average of reported CPU components per device; cEOS may reflect the shared host.",
+      "gridPos": {"x": 0, "y": 73, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "avg by (source) (cpu_instant{source=~\"$device\"})", "legendFormat": "{{source}}"}],
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 12, "type": "timeseries", "title": "Memory utilization",
+      "description": "Chassis utilized / available memory; cEOS may reflect the shared host.",
+      "gridPos": {"x": 12, "y": 73, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "100 * memory_utilized{source=~\"$device\"} / clamp_min(memory_available{source=~\"$device\"}, 1)", "legendFormat": "{{source}}"}],
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never"}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 23, "type": "row", "title": "Syslog", "gridPos": {"x": 0, "y": 81, "w": 24, "h": 1}, "collapsed": false, "panels": []
+    },
+    {
+      "id": 24, "type": "timeseries", "title": "EOS log volume by severity",
+      "description": "Log entries per second from selected EOS hostnames.",
+      "gridPos": {"x": 0, "y": 82, "w": 24, "h": 7},
+      "datasource": {"type": "loki", "uid": "loki"},
+      "targets": [{"refId": "A", "expr": "sum by (severity) (rate({job=\"eos\",hostname=~\"$device\"}[$__auto]))", "legendFormat": "{{severity}}", "queryType": "range"}],
+      "fieldConfig": {"defaults": {"unit": "ops", "min": 0, "custom": {"drawStyle": "bars", "fillOpacity": 60, "stacking": {"mode": "normal", "group": "A"}}}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "id": 14, "type": "logs", "title": "EOS syslog",
+      "description": "Logs received by Alloy and stored in Loki, filtered by EOS hostname.",
+      "gridPos": {"x": 0, "y": 89, "w": 24, "h": 12},
+      "datasource": {"type": "loki", "uid": "loki"},
+      "targets": [{"refId": "A", "expr": "{job=\"eos\",hostname=~\"$device\"}", "queryType": "range"}],
+      "options": {"showLabels": true, "showCommonLabels": false, "showTime": true, "wrapLogMessage": true, "prettifyLogMessage": false, "dedupStrategy": "none", "enableLogDetails": true, "sortOrder": "Descending"}
+    }
+  ]
+}

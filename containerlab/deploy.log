@@ -1,0 +1,165 @@
+20:55:34 INFO Containerlab started version=0.83.0
+20:55:34 INFO Parsing & checking topology file=clab.yml
+20:55:34 INFO Creating docker network name=sp_lab_mgmt IPv4 subnet=172.20.20.0/24 IPv6 subnet="" MTU=0
+20:55:34 INFO Creating lab directory path=/home/alemos/Projects/arista-infrahub-splab/containerlab/clab-sp-lab
+20:55:34 INFO Creating container name=client14
+20:55:34 INFO Creating container name=grafana
+20:55:34 INFO Creating container name=gnmic
+20:55:34 INFO Creating container name=client3
+20:55:34 INFO Creating container name=asn65503
+20:55:34 INFO Creating container name=rr1
+20:55:34 INFO Creating container name=pe1
+20:55:34 INFO Creating container name=asn65502
+20:55:34 INFO Creating container name=p1
+20:55:34 INFO Creating container name=loki
+20:55:34 INFO Creating container name=client1
+20:55:34 INFO Creating container name=asn65501
+20:55:34 INFO Creating container name=alloy
+20:55:34 INFO Creating container name=p4
+20:55:34 INFO Creating container name=pe3
+20:55:34 INFO Creating container name=pe2
+20:55:34 INFO Creating container name=p2
+20:55:34 INFO Running postdeploy actions for Cisco IOL 'asn65501' node
+20:55:34 INFO Running postdeploy actions for Cisco IOL 'asn65503' node
+20:55:35 INFO Creating container name=client13
+20:55:35 INFO Created link: pe1:et3 ▪┄┄▪ asn65501:eth1 (Ethernet0/1)
+20:55:35 INFO Created link: pe2:et3 ▪┄┄▪ asn65502:eth1 (Ethernet0/1)
+20:55:35 INFO Created link: p1:et3 ▪┄┄▪ p4:et1
+20:55:35 INFO Running postdeploy actions for Arista cEOS 'pe1' node
+20:55:35 INFO Running postdeploy actions for Arista cEOS 'pe2' node
+20:55:35 INFO Running postdeploy actions for Cisco IOL 'asn65502' node
+20:55:35 INFO Created link: p1:et4 ▪┄┄▪ pe1:et1
+20:55:35 INFO Created link: p1:et5 ▪┄┄▪ pe2:et1
+20:55:36 INFO Created link: pe1:et4 ▪┄┄▪ client1:eth1
+20:55:36 INFO Creating container name=rr2
+20:55:36 INFO Created link: p1:et6 ▪┄┄▪ rr1:et1
+20:55:36 INFO Running postdeploy actions for Arista cEOS 'p1' node
+20:55:36 INFO Running postdeploy actions for Arista cEOS 'rr1' node
+20:55:36 INFO Creating container name=client4
+20:55:36 INFO Running postdeploy actions for Arista cEOS 'p4' node
+20:55:36 INFO Created link: p4:et4 ▪┄┄▪ pe3:et2
+20:55:36 INFO Creating container name=asn65504
+20:55:36 INFO Created link: pe3:et3 ▪┄┄▪ asn65503:eth1 (Ethernet0/1)
+20:55:36 INFO Creating container name=pe4
+20:55:36 INFO Created link: pe3:et4 ▪┄┄▪ client3:eth1
+20:55:36 INFO Running postdeploy actions for Arista cEOS 'pe3' node
+20:55:36 INFO Creating container name=prometheus
+20:55:36 INFO Created link: p1:et1 ▪┄┄▪ p2:et1
+20:55:36 INFO Created link: asn65503:eth2 (Ethernet0/2) ▪┄┄▪ client13:eth1
+20:55:36 INFO Creating container name=client12
+20:55:37 INFO Created link: p4:et6 ▪┄┄▪ rr2:et2
+20:55:37 INFO Running postdeploy actions for Arista cEOS 'rr2' node
+20:55:37 INFO Created link: p2:et3 ▪┄┄▪ p4:et2
+20:55:37 INFO Creating container name=client2
+20:55:37 INFO Created link: p2:et4 ▪┄┄▪ pe1:et2
+20:55:37 INFO Created link: p2:et5 ▪┄┄▪ pe2:et2
+20:55:37 INFO Created link: asn65504:eth2 (Ethernet0/2) ▪┄┄▪ client14:eth1
+20:55:37 INFO Running postdeploy actions for Cisco IOL 'asn65504' node
+20:55:37 INFO Created link: p2:et6 ▪┄┄▪ rr2:et1
+20:55:37 INFO Running postdeploy actions for Arista cEOS 'p2' node
+20:55:37 INFO Creating container name=client11
+20:55:37 INFO Created link: p4:et5 ▪┄┄▪ pe4:et2
+20:55:37 INFO Created link: pe4:et3 ▪┄┄▪ asn65504:eth1 (Ethernet0/1)
+20:55:37 INFO Created link: pe4:et4 ▪┄┄▪ client4:eth1
+20:55:37 INFO Running postdeploy actions for Arista cEOS 'pe4' node
+20:55:38 INFO Created link: asn65502:eth2 (Ethernet0/2) ▪┄┄▪ client12:eth1
+20:55:38 INFO Creating container name=p3
+20:55:38 INFO Created link: pe2:et4 ▪┄┄▪ client2:eth1
+20:55:38 INFO Created link: asn65501:eth2 (Ethernet0/2) ▪┄┄▪ client11:eth1
+20:55:38 INFO Created link: p1:et2 ▪┄┄▪ p3:et1
+20:55:38 INFO Created link: p2:et2 ▪┄┄▪ p3:et2
+20:55:38 INFO Created link: p3:et3 ▪┄┄▪ p4:et3
+20:55:38 INFO Created link: p3:et4 ▪┄┄▪ pe3:et1
+20:55:38 INFO Created link: p3:et5 ▪┄┄▪ pe4:et1
+20:55:38 INFO Created link: p3:et6 ▪┄┄▪ rr1:et2
+20:55:38 INFO Running postdeploy actions for Arista cEOS 'p3' node
+20:56:09 INFO IOL boot prompt detected (asn65503>). Proceeding with configuration.
+20:56:09 INFO IOL boot prompt detected (asn65501>). Proceeding with configuration.
+20:56:09 INFO IOL boot prompt detected (asn65502>). Proceeding with configuration.
+20:56:10 INFO IOL boot prompt detected (asn65504>). Proceeding with configuration.
+20:57:18 INFO Adding host entries path=/etc/hosts
+20:57:18 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-sp-lab.conf
+[1m╭[0m[1m────────────[0m[1m┬[0m[1m─────────────────────────────────────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m────────────────[0m[1m╮[0m
+[1m│[0m[1m    Name    [0m[1m│[0m[1m                      Kind/Image                     [0m[1m│[0m[1m  State  [0m[1m│[0m[1m IPv4/6 Address [0m[1m│[0m
+[1m├[0m[1m────────────[0m[1m┼[0m[1m─────────────────────────────────────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m────────────────[0m[1m┤[0m
+│ alloy      │ linux                                               │ running │ 172.20.20.234  │
+│            │ grafana/alloy:v1.8.3                                │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ asn65501   │ cisco_iol                                           │ running │ 172.20.20.201  │
+│            │ ghcr.io/autonetops/autonetops_labs/cisco_iol:latest │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ asn65502   │ cisco_iol                                           │ running │ 172.20.20.202  │
+│            │ ghcr.io/autonetops/autonetops_labs/cisco_iol:latest │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ asn65503   │ cisco_iol                                           │ running │ 172.20.20.203  │
+│            │ ghcr.io/autonetops/autonetops_labs/cisco_iol:latest │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ asn65504   │ cisco_iol                                           │ running │ 172.20.20.204  │
+│            │ ghcr.io/autonetops/autonetops_labs/cisco_iol:latest │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client1    │ linux                                               │ running │ 172.20.20.221  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client11   │ linux                                               │ running │ 172.20.20.211  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client12   │ linux                                               │ running │ 172.20.20.212  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client13   │ linux                                               │ running │ 172.20.20.213  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client14   │ linux                                               │ running │ 172.20.20.214  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client2    │ linux                                               │ running │ 172.20.20.222  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client3    │ linux                                               │ running │ 172.20.20.223  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ client4    │ linux                                               │ running │ 172.20.20.224  │
+│            │ ghcr.io/srl-labs/network-multitool:latest           │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ gnmic      │ linux                                               │ running │ 172.20.20.230  │
+│            │ ghcr.io/openconfig/gnmic:0.46.0                     │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ grafana    │ linux                                               │ running │ 172.20.20.233  │
+│            │ grafana/grafana:11.6                                │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ loki       │ linux                                               │ running │ 172.20.20.232  │
+│            │ grafana/loki:3.1.1                                  │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ p1         │ ceos                                                │ running │ 172.20.20.11   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ p2         │ ceos                                                │ running │ 172.20.20.12   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ p3         │ ceos                                                │ running │ 172.20.20.13   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ p4         │ ceos                                                │ running │ 172.20.20.14   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ pe1        │ ceos                                                │ running │ 172.20.20.21   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ pe2        │ ceos                                                │ running │ 172.20.20.22   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ pe3        │ ceos                                                │ running │ 172.20.20.23   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ pe4        │ ceos                                                │ running │ 172.20.20.24   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ prometheus │ linux                                               │ running │ 172.20.20.231  │
+│            │ prom/prometheus:v2.52.0                             │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ rr1        │ ceos                                                │ running │ 172.20.20.31   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+├────────────┼─────────────────────────────────────────────────────┼─────────┼────────────────┤
+│ rr2        │ ceos                                                │ running │ 172.20.20.32   │
+│            │ ceos:4.36.0F                                        │         │ N/A            │
+╰────────────┴─────────────────────────────────────────────────────┴─────────┴────────────────╯

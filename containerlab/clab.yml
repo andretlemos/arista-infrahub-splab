@@ -1,0 +1,328 @@
+name: sp-lab
+prefix: ""
+
+mgmt:
+  network: sp_lab_mgmt
+  ipv4-subnet: 172.20.20.0/24  
+topology:
+  nodes:
+    p1:
+      mgmt-ipv4: 172.20.20.11
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: core
+    p2:
+      mgmt-ipv4: 172.20.20.12
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: core
+    p3:
+      mgmt-ipv4: 172.20.20.13
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: core
+    p4:
+      mgmt-ipv4: 172.20.20.14
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: core
+    pe1:
+      mgmt-ipv4: 172.20.20.21
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: pe,as65500
+    pe2:
+      mgmt-ipv4: 172.20.20.22
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: pe,as65500
+    pe3:
+      mgmt-ipv4: 172.20.20.23
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: pe,as65500
+    pe4:
+      mgmt-ipv4: 172.20.20.24
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: pe,as65500
+    rr1:
+      mgmt-ipv4: 172.20.20.31
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: rr,as65500
+    rr2:
+      mgmt-ipv4: 172.20.20.32      
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.36.0F
+      group: rr,as65500
+    asn65501:
+      mgmt-ipv4: 172.20.20.201
+      kind: cisco_iol
+      image: ghcr.io/autonetops/autonetops_labs/cisco_iol:latest
+      group: asn,as65501
+      startup-config: startup/asn65501.partial     
+      enforce-startup-config: true
+     
+    asn65502:
+      mgmt-ipv4: 172.20.20.202
+      kind: cisco_iol
+      image: ghcr.io/autonetops/autonetops_labs/cisco_iol:latest
+      group: asn,as65502
+      startup-config: startup/asn65502.partial     
+      enforce-startup-config: true
+     
+    asn65503:
+      mgmt-ipv4: 172.20.20.203
+      kind: cisco_iol
+      image: ghcr.io/autonetops/autonetops_labs/cisco_iol:latest
+      group: asn,as65503
+      startup-config: startup/asn65503.partial    
+      enforce-startup-config: true
+     
+    asn65504:
+      mgmt-ipv4: 172.20.20.204
+      kind: cisco_iol
+      image: ghcr.io/autonetops/autonetops_labs/cisco_iol:latest
+      group: asn,as65504
+      startup-config: startup/asn65504.partial     
+      enforce-startup-config: true
+      
+    client11:
+      mgmt-ipv4: 172.20.20.211
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: asn_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client11/setup.sh:/setup.sh:ro
+    client12:
+      mgmt-ipv4: 172.20.20.212
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: asn_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client12/setup.sh:/setup.sh:ro
+    client13:
+      mgmt-ipv4: 172.20.20.213
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: asn_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client13/setup.sh:/setup.sh:ro
+    client14:
+      mgmt-ipv4: 172.20.20.214
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: asn_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client14/setup.sh:/setup.sh:ro
+    client1:
+      mgmt-ipv4: 172.20.20.221
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: pe_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client1/setup.sh:/setup.sh:ro
+    client2:
+      mgmt-ipv4: 172.20.20.222
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: pe_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client2/setup.sh:/setup.sh:ro
+    client3:
+      mgmt-ipv4: 172.20.20.223
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: pe_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client3/setup.sh:/setup.sh:ro
+    client4:
+      mgmt-ipv4: 172.20.20.224
+      kind: linux
+      restart-policy: 'no'
+      image: ghcr.io/srl-labs/network-multitool:latest
+      group: pe_clients
+      entrypoint: /setup.sh
+      binds:
+      - node_files/client4/setup.sh:/setup.sh:ro
+
+    gnmic:
+      mgmt-ipv4: 172.20.20.230
+      kind: linux
+      image: ghcr.io/openconfig/gnmic:0.46.0
+      restart-policy: unless-stopped      
+      binds:
+      - ../telemetry/gnmic.yml:/etc/gnmic/config.yml:ro
+      cmd: "--config /etc/gnmic/config.yml subscribe"
+
+    prometheus:
+      mgmt-ipv4: 172.20.20.231
+      kind: linux
+      image: prom/prometheus:v2.52.0
+      restart-policy: unless-stopped
+      ports:
+      - "9091:9090"
+      binds:
+      - ../telemetry/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../telemetry/topology_rules.yml:/etc/prometheus/topology_rules.yml:ro
+     
+      cmd: "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
+
+    loki:
+      mgmt-ipv4: 172.20.20.232
+      kind: linux
+      image: grafana/loki:3.1.1
+      restart-policy: unless-stopped
+      ports:
+      - "3101:3100"
+      binds:
+      - ../telemetry/loki.yml:/etc/loki/local-config.yaml:ro
+      
+      cmd: "-config.file=/etc/loki/local-config.yaml"
+    
+    grafana:
+      mgmt-ipv4: 172.20.20.233
+      kind: linux
+      image: grafana/grafana:11.6
+      restart-policy: unless-stopped
+      ports:
+      - "3001:3000"
+      env:
+        GF_SECURITY_ADMIN_USER: admin
+        GF_SECURITY_ADMIN_PASSWORD: admin
+        GF_USERS_ALLOW_SIGN_UP: "false"
+        GF_USERS_DEFAULT_THEME: "dark"
+        GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: "/var/lib/grafana/dashboards/sp-lab.json"
+        GF_INSTALL_PLUGINS: "andrewbmchugh-flow-panel 1.20.1"
+      binds:      
+      - ../telemetry/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../telemetry/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ../telemetry/grafana/flow_panels:/usr/share/grafana/public/sp-lab:ro
+
+    alloy:
+      mgmt-ipv4: 172.20.20.234
+      kind: linux
+      image: grafana/alloy:v1.8.3
+      restart-policy: unless-stopped
+      binds:
+      - ../telemetry/config.alloy:/etc/alloy/config.alloy:ro
+      cmd: "run /etc/alloy/config.alloy"
+
+    
+
+  links:
+  - endpoints:
+    - "p1:et1"
+    - "p2:et1"
+  - endpoints:
+    - "p1:et2"
+    - "p3:et1"
+  - endpoints:
+    - "p1:et3"
+    - "p4:et1"
+  - endpoints:
+    - "p2:et2"
+    - "p3:et2"
+  - endpoints:
+    - "p2:et3"
+    - "p4:et2"
+  - endpoints:
+    - "p3:et3"
+    - "p4:et3"
+  - endpoints:
+    - "p1:et4"
+    - "pe1:et1"
+  - endpoints:
+    - "p2:et4"
+    - "pe1:et2"
+  - endpoints:
+    - "p1:et5"
+    - "pe2:et1"
+  - endpoints:
+    - "p2:et5"
+    - "pe2:et2"
+  - endpoints:
+    - "p3:et4"
+    - "pe3:et1"
+  - endpoints:
+    - "p4:et4"
+    - "pe3:et2"
+  - endpoints:
+    - "p3:et5"
+    - "pe4:et1"
+  - endpoints:
+    - "p4:et5"
+    - "pe4:et2"
+  - endpoints:
+    - "p1:et6"
+    - "rr1:et1"
+  - endpoints:
+    - "p3:et6"
+    - "rr1:et2"
+  - endpoints:
+    - "p2:et6"
+    - "rr2:et1"
+  - endpoints:
+    - "p4:et6"
+    - "rr2:et2"
+  - endpoints:
+    - "pe1:et3"
+    - "asn65501:Ethernet0/1"
+  - endpoints:
+    - "pe2:et3"
+    - "asn65502:Ethernet0/1"
+  - endpoints:
+    - "pe3:et3"
+    - "asn65503:Ethernet0/1"
+  - endpoints:
+    - "pe4:et3"
+    - "asn65504:Ethernet0/1"
+  - endpoints:
+    - "asn65501:Ethernet0/2"
+    - "client11:eth1"
+  - endpoints:
+    - "asn65502:Ethernet0/2"
+    - "client12:eth1"
+  - endpoints:
+    - "asn65503:Ethernet0/2"
+    - "client13:eth1"
+  - endpoints:
+    - "asn65504:Ethernet0/2"
+    - "client14:eth1"
+  - endpoints:
+    - "pe1:et4"
+    - "client1:eth1"
+  - endpoints:
+    - "pe2:et4"
+    - "client2:eth1"
+  - endpoints:
+    - "pe3:et4"
+    - "client3:eth1"
+  - endpoints:
+    - "pe4:et4"
+    - "client4:eth1"

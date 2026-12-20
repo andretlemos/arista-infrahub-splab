@@ -1,0 +1,114 @@
+query DeviceConfig($device_name: String!) {
+  DcimDevice(name__value: $device_name) {
+    edges {
+      node {
+        name { value }
+        interfaces {
+          edges {
+            node {
+              ... on DcimInterface {
+                name { value }
+                description { value }
+              }
+              ... on InterfaceLayer3 {
+                ip_addresses {
+                  edges {
+                    node {
+                      address { value }
+                    }
+                  }
+                }
+              }
+              ... on InterfacePhysical {
+                mpls_enabled { value }
+              }
+              ... on InterfaceVirtual {
+                mpls_enabled { value }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  RoutingISIS(device__name__value: $device_name) {
+    edges {
+      node {
+        instance_name { value }
+        net { value }
+        is_type { value }
+        metric_style { value }
+        router_id {
+          node {
+            address { value }
+          }
+        }
+        interfaces {
+          edges {
+            node {
+              network_type { value }
+              circuit_type { value }
+              metric { value }
+              passive { value }
+              bfd { value }
+              interface {
+                node {
+                  ... on DcimInterface {
+                    name { value }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  RoutingSRMPLS(device__name__value: $device_name) {
+    edges {
+      node {
+        enabled { value }
+        segment_index { value }
+        local_block_start { value }
+        local_block_end { value }
+        router_id {
+          node {
+            address { value }
+          }
+        }
+      }
+    }
+  }
+  RoutingBGPSession(device__name__value: $device_name) {
+    edges {
+      node {
+        description { value }
+        status { value }
+        session_type { value }
+        role { value }
+        remote_as {
+          node {
+            asn { value }
+            received_prefixes {
+              edges {
+                node {
+                  prefix { value }
+                }
+              }
+            }
+          }
+        }
+        local_ip {
+          node {
+            address { value }
+          }
+        }
+        remote_ip {
+          node {
+            address { value }
+          }
+        }
+      }
+    }
+  }
+}

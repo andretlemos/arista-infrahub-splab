@@ -1,0 +1,317 @@
+groups:
+- name: topology
+  interval: 10s
+  rules:
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet1
+      peer: p2
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet2
+      peer: p3
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet3
+      peer: p4
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet3
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet2
+      peer: p3
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet2
+      peer: p2
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet3
+      peer: p4
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet2
+      peer: p2
+      peer_interface: Ethernet3
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet3
+      peer: p4
+      peer_interface: Ethernet3
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet3
+      peer: p3
+      peer_interface: Ethernet3
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet4
+      peer: pe1
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe1
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet4
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet4
+      peer: pe1
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe1
+      interface_name: Ethernet2
+      peer: p2
+      peer_interface: Ethernet4
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet5
+      peer: pe2
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe2
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet5
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet5
+      peer: pe2
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe2
+      interface_name: Ethernet2
+      peer: p2
+      peer_interface: Ethernet5
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet4
+      peer: pe3
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe3
+      interface_name: Ethernet1
+      peer: p3
+      peer_interface: Ethernet4
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet4
+      peer: pe3
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe3
+      interface_name: Ethernet2
+      peer: p4
+      peer_interface: Ethernet4
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet5
+      peer: pe4
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe4
+      interface_name: Ethernet1
+      peer: p3
+      peer_interface: Ethernet5
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet5
+      peer: pe4
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe4
+      interface_name: Ethernet2
+      peer: p4
+      peer_interface: Ethernet5
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p1
+      interface_name: Ethernet6
+      peer: rr1
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: rr1
+      interface_name: Ethernet1
+      peer: p1
+      peer_interface: Ethernet6
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p3
+      interface_name: Ethernet6
+      peer: rr1
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: rr1
+      interface_name: Ethernet2
+      peer: p3
+      peer_interface: Ethernet6
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p2
+      interface_name: Ethernet6
+      peer: rr2
+      peer_interface: Ethernet1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: rr2
+      interface_name: Ethernet1
+      peer: p2
+      peer_interface: Ethernet6
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: p4
+      interface_name: Ethernet6
+      peer: rr2
+      peer_interface: Ethernet2
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: rr2
+      interface_name: Ethernet2
+      peer: p4
+      peer_interface: Ethernet6
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe1
+      interface_name: Ethernet3
+      peer: asn65501
+      peer_interface: Ethernet0/1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe2
+      interface_name: Ethernet3
+      peer: asn65502
+      peer_interface: Ethernet0/1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe3
+      interface_name: Ethernet3
+      peer: asn65503
+      peer_interface: Ethernet0/1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe4
+      interface_name: Ethernet3
+      peer: asn65504
+      peer_interface: Ethernet0/1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe1
+      interface_name: Ethernet4
+      peer: client1
+      peer_interface: eth1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe2
+      interface_name: Ethernet4
+      peer: client2
+      peer_interface: eth1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe3
+      interface_name: Ethernet4
+      peer: client3
+      peer_interface: eth1
+  - record: sp_lab_topology_link
+    expr: vector(1)
+    labels:
+      source: pe4
+      interface_name: Ethernet4
+      peer: client4
+      peer_interface: eth1
+- name: traffic
+  interval: 10s
+  rules:
+  - record: sp_lab_interface_out_octets_total
+    expr: intf_ctrs_out_octets

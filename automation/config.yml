@@ -1,0 +1,17 @@
+---
+inventory:
+  plugin: InfrahubInventory
+  options:    
+    branch: "main"
+    host_node:
+      kind: "DcimDevice"
+    schema_mappings:
+      - name: "hostname"
+        mapping: "oob_ip.address"
+      - name: "platform"
+        mapping: "arista_eos"
+
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10

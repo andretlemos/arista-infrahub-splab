@@ -1,0 +1,62 @@
+---
+version: "1.0"
+
+nodes:
+  - name: SRMPLS
+    namespace: Routing
+    description: Segment Routing MPLS global configuration
+    label: SR-MPLS
+    icon: carbon:edge-node
+    include_in_menu: true
+    inherit_from:
+      - RoutingProtocol
+    human_friendly_id:
+      - description__value
+    display_label: description__value
+    attributes:
+      - name: enabled
+        kind: Checkbox
+        optional: false
+        default_value: true
+      - name: segment_index
+        kind: Number
+        optional: false
+        description: IS-IS node segment index
+      - name: local_block_start
+        kind: Number
+        optional: false
+        default_value: 16000
+      - name: local_block_end
+        kind: Number
+        optional: false
+        default_value: 23999
+    relationships:
+      - name: router_id
+        peer: IpamIPAddress
+        kind: Attribute
+        cardinality: one
+        optional: false
+
+extensions:
+  nodes:
+    - kind: DcimDevice
+      relationships:
+        - name: oob_ip
+          peer: IpamIPAddress
+          label: Out-of-band IP
+          kind: Attribute
+          cardinality: one
+          optional: true
+          identifier: device__oob_ip
+    - kind: InterfacePhysical
+      attributes:
+        - name: mpls_enabled
+          kind: Checkbox
+          optional: false
+          default_value: false
+    - kind: InterfaceVirtual
+      attributes:
+        - name: mpls_enabled
+          kind: Checkbox
+          optional: false
+          default_value: false

@@ -1,0 +1,7 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationCountry
+  data:
+  - name: Brazil
+    parent: global
