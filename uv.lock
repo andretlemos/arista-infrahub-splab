@@ -151,7 +151,7 @@ wheels = [
 [[package]]
 name = "arista-infrahub-splab"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "ansible", version = "14.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "ansible", version = "15.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
@@ -163,6 +163,7 @@ dependencies = [
     { name = "nornir" },
     { name = "nornir-infrahub" },
     { name = "nornir-napalm" },
+    { name = "nornir-rich" },
     { name = "nornir-utils" },
 ]
 
@@ -177,6 +178,7 @@ requires-dist = [
     { name = "nornir", specifier = ">=3.6.1" },
     { name = "nornir-infrahub", specifier = ">=1.2.0" },
     { name = "nornir-napalm", specifier = ">=0.6.0" },
+    { name = "nornir-rich", specifier = ">=0.3.1" },
     { name = "nornir-utils", specifier = ">=0.2.0" },
 ]
 
@@ -1200,6 +1202,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/7f/c9/c608bdc2ae351599b1d2a5524cd1548516aa805f47a0077fc9f468df2667/nornir_napalm-0.6.0.tar.gz", hash = "sha256:428f41bf498aa48de893e39c6d6acee39a9376c0decd8f4eba2f40e18ea266b2", size = 8887, upload-time = "2026-08-03T08:07:08.635Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/96/a6/2aee8347b02b42d06afdd09a89f76a391f17889cb0302539cc9eb45b3896/nornir_napalm-0.6.0-py3-none-any.whl", hash = "sha256:4202eed96d269565cb3da9683ba326c0be751985aebe0b8fd3a33ce9b7389074", size = 13321, upload-time = "2026-08-03T08:07:07.491Z" },
+]
+
+[[package]]
+name = "nornir-rich"
+version = "0.3.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nornir" },
+    { name = "rich" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/be/afccecd995ca1b43422b176e8cf49b9f158a504b1b7a6783edacdc91fb13/nornir_rich-0.3.1.tar.gz", hash = "sha256:6f06f5317283f8a046cb5f4280bf0eaf8903aca418d8badb0acfe0c39d33458f", size = 8508, upload-time = "2026-11-01T22:40:17.119Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/61/87/b87192e933709b36733e424aa440a3109051c6ce3a9dc9795216d47e3f15/nornir_rich-0.3.1-py3-none-any.whl", hash = "sha256:f6a01c56798c0becf9c4da9b2e3fc52f17228ed19d1e8e91d622579f33cb4495", size = 6591, upload-time = "2026-11-01T22:40:16.26Z" },
 ]
 
 [[package]]

@@ -17,6 +17,7 @@ dependencies = [
     "nornir>=3.6.1",
     "nornir-infrahub>=1.2.0",
     "nornir-napalm>=0.6.0",
+    "nornir-rich>=0.3.1",
     "nornir-utils>=0.2.0",
 ]
 
@@ -26,3 +27,6 @@ arista-infrahub-splab = "arista_infrahub_splab:main"
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = false

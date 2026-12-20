@@ -17,3 +17,4 @@ telemetry/data/
 #Lab
 containerlab/clab-sp-lab/
 *.log
+nornir.log
