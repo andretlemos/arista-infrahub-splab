@@ -24,13 +24,13 @@ router isis {{ isis.instance_name.value }}
       redistribute bgp route-map CUSTOMER-IPV6
 {% endif %}
    exit
-!
+
 {% endif %}
-!
+
 {% for intf_edge in device.interfaces.edges %}
 {% set intf = intf_edge.node %}
 {% set ifname = intf.name.value %}
-{% if ifname != "Management0" %}
+{% if ifname = "Management0" %}
 interface {{ ifname }}
 {% if intf.description and intf.description.value %}
    description {{ intf.description.value }}
@@ -68,6 +68,6 @@ interface {{ ifname }}
   {% endfor %}
 {% endif %}
    no shutdown
-!
+
 {% endif %}
 {% endfor %}
