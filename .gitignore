@@ -14,5 +14,6 @@ wheels/
 telemetry/.env
 telemetry/data/
 
-#Containerlab
+#Lab
 containerlab/clab-sp-lab/
+*.log
