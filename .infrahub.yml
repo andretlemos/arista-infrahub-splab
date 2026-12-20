@@ -14,5 +14,5 @@ artifact_definitions:
     parameters:
       device_name: "name__value"
     content_type: "text/plain"
-    targets: "RoutersGroup"
+    targets: "Backbone_Devices"
     transformation: "device_config_transform"
