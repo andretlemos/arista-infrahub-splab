@@ -4,10 +4,10 @@
 {% set bgp_edges = data.RoutingBGPSession.edges if data.RoutingBGPSession else [] %}
 
 {% include "automation/templates/basic.j2" %}
-!
+
 {% include "automation/templates/isis_mpls.j2" %}
-!
+
 {% include "automation/templates/sr_mpls.j2" %}
-!
+
 {% include "automation/templates/bgp.j2" %}
-!
+
