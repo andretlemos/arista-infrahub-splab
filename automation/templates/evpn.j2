@@ -11,18 +11,17 @@
 {% endfor %}
 
 {% if ns.local_services %}
-!
-! EVPN point-to-point services
+
 {% for service in ns.local_services %}
 vlan {{ service.evi.value }}
    name EVPN-{{ service.evi.value }}
-!
+
 {% set endpoint_a = service.endpoint_a.node %}
 {% set endpoint_b = service.endpoint_b.node %}
 {% set endpoint = endpoint_a if endpoint_a.device.node.name.value == device.name.value else endpoint_b %}
 interface {{ endpoint.name.value }}
    switchport access vlan {{ service.evi.value }}
-!
+
 {% endfor %}
 router bgp 65500
 {% if isis and isis.router_id and isis.router_id.node %}
