@@ -1,0 +1,42 @@
+{% set ns = namespace(services=[]) %}
+{% for edge in evpn_edges %}
+{% set service = edge.node %}
+{% set endpoint_a = service.endpoint_a.node if service.endpoint_a and service.endpoint_a.node else none %}
+{% set endpoint_b = service.endpoint_b.node if service.endpoint_b and service.endpoint_b.node else none %}
+{% set endpoint = endpoint_a if endpoint_a and endpoint_a.device and endpoint_a.device.node and endpoint_a.device.node.name.value == device.name.value else endpoint_b %}
+{% if endpoint and endpoint.device and endpoint.device.node and endpoint.device.node.name.value == device.name.value %}
+{% set ns.services = ns.services + [service] %}
+{% endif %}
+{% endfor %}
+
+{% if ns.services %}
+!
+! EVPN point-to-point services
+router bgp 65500
+   address-family evpn
+{% for edge in bgp_edges %}
+{% set session = edge.node %}
+{% if session.session_type.value == "internal" %}
+      neighbor {{ session.remote_ip.node.address.value.split('/')[0] }} activate
+{% endif %}
+{% endfor %}
+      neighbor default encapsulation mpls next-hop-self
+!
+{% for service in ns.services %}
+vlan {{ service.evi.value }}
+   name EVPN-{{ service.evi.value }}
+!
+{% set endpoint = service.endpoint_a.node if service.endpoint_a.node.device.node.name.value == device.name.value else service.endpoint_b.node %}
+interface {{ endpoint.name.value }}
+   switchport
+   switchport mode trunk
+   switchport trunk allowed vlan {{ service.evi.value }}
+!
+router bgp 65500
+   vlan {{ service.evi.value }}
+      rd {{ isis.router_id.node.address.value.split('/')[0] }}:{{ service.evi.value }}
+      route-target both {{ service.route_target.value }}
+      redistribute learned
+!
+{% endfor %}
+{% endif %}

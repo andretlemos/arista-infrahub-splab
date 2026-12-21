@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <rect width="1400" height="760" fill="#111318"/>
+  <rect width="1400" height="54" fill="#181b1f"/><text x="24" y="35" fill="#f4f5f5" font-family="sans-serif" font-size="22">Arista SP Lab | EOS Syslog</text>
+  <rect x="20" y="78" width="1360" height="160" fill="#181b1f" stroke="#34373d"/>
+  <text x="42" y="108" fill="#f4f5f5" font-family="sans-serif" font-size="19">EOS log volume by severity</text>
+  <g fill="#6d28d9"><rect x="80" y="150" width="90" height="55"/><rect x="170" y="172" width="90" height="33"/><rect x="260" y="130" width="90" height="75"/><rect x="350" y="186" width="90" height="19"/></g>
+  <g fill="#aeb4bd" font-family="sans-serif" font-size="14"><text x="80" y="225">informational</text><text x="170" y="225">notice</text><text x="260" y="225">warning</text><text x="350" y="225">error</text></g>
+  <rect x="20" y="260" width="1360" height="480" fill="#181b1f" stroke="#34373d"/>
+  <text x="42" y="290" fill="#f4f5f5" font-family="sans-serif" font-size="19">EOS syslog</text>
+  <g fill="#d1d5db" font-family="monospace" font-size="15">
+    <text x="42" y="330">2026-12-21 15:12:34 pe1  SYSTEM_INFO: Software image: EOS 4.36.0F</text>
+    <text x="42" y="370">2026-12-21 15:12:34 pe2  BGP-5-ADJCHANGE: neighbor 10.0.0.31 established</text>
+    <text x="42" y="410">2026-12-21 15:12:33 p1   ISIS-5-ADJCHANGE: adjacency to p2 up</text>
+    <text x="42" y="450">2026-12-21 15:12:33 pe3  L2-5-MACLEARNT: MAC learned on Ethernet4</text>
+    <text x="42" y="490">2026-12-21 15:12:32 rr1  BGP-5-NOTIFICATION: session state updated</text>
+  </g>
+  <text x="20" y="745" fill="#9ca3af" font-family="sans-serif" font-size="13">Illustrative layout based on EOS syslog panels provisioned in Grafana/Loki</text>
+</svg>

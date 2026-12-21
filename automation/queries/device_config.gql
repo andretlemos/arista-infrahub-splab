@@ -96,6 +96,37 @@ query DeviceConfig($device_name: String!) {
                 }
               }
             }
+            RoutingEVPNService {
+              edges {
+                node {
+                  name { value }
+                  evi { value }
+                  route_target { value }
+                  endpoint_a_service_id { value }
+                  endpoint_b_service_id { value }
+                  endpoint_a {
+                    node {
+                      name { value }
+                      device {
+                        node {
+                          name { value }
+                        }
+                      }
+                    }
+                  }
+                  endpoint_b {
+                    node {
+                      name { value }
+                      device {
+                        node {
+                          name { value }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
         local_ip {

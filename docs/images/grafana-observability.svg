@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#111318"/>
+  <rect width="1400" height="54" fill="#181b1f"/><text x="24" y="35" fill="#f4f5f5" font-family="sans-serif" font-size="22">Arista SP Lab | Observability</text>
+  <g font-family="sans-serif">
+    <g fill="#181b1f" stroke="#34373d">
+      <rect x="20" y="78" width="215" height="120"/><rect x="250" y="78" width="215" height="120"/><rect x="480" y="78" width="215" height="120"/><rect x="710" y="78" width="215" height="120"/><rect x="940" y="78" width="215" height="120"/><rect x="1170" y="78" width="210" height="120"/>
+    </g>
+    <g fill="#aeb4bd" font-size="17"><text x="35" y="112">Devices reporting</text><text x="265" y="112">Ports up</text><text x="495" y="112">Ports down</text><text x="725" y="112">BGP established</text><text x="955" y="112">Average CPU</text><text x="1185" y="112">Average memory</text></g>
+    <g fill="#f4f5f5" font-size="42"><text x="35" y="175">10</text><text x="265" y="175">54</text><text x="495" y="175">0</text><text x="725" y="175">40</text><text x="955" y="175">9%</text><text x="1185" y="175">88%</text></g>
+  </g>
+  <rect x="20" y="220" width="1360" height="390" fill="#181b1f" stroke="#34373d"/>
+  <text x="42" y="250" fill="#f4f5f5" font-family="sans-serif" font-size="19">Network topology | outbound traffic</text>
+  <g fill="#3b82f6" stroke="#93c5fd" stroke-width="3">
+    <line x1="180" y1="420" x2="420" y2="420"/><line x1="420" y1="420" x2="660" y2="420"/><line x1="660" y1="420" x2="900" y2="420"/><line x1="900" y1="420" x2="1140" y2="420"/>
+  </g>
+  <g fill="#1f2937" stroke="#60a5fa" stroke-width="2">
+    <circle cx="180" cy="420" r="38"/><circle cx="420" cy="420" r="38"/><circle cx="660" cy="420" r="38"/><circle cx="900" cy="420" r="38"/><circle cx="1140" cy="420" r="38"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="18"><text x="180" y="426">p1</text><text x="420" y="426">p2</text><text x="660" y="426">p3</text><text x="900" y="426">p4</text><text x="1140" y="426">pe1</text></g>
+  <rect x="20" y="630" width="660" height="240" fill="#181b1f" stroke="#34373d"/><rect x="700" y="630" width="680" height="240" fill="#181b1f" stroke="#34373d"/>
+  <text x="42" y="660" fill="#f4f5f5" font-family="sans-serif" font-size="19">Outbound throughput</text><text x="722" y="660" fill="#f4f5f5" font-family="sans-serif" font-size="19">CPU utilization</text>
+  <polyline points="40,820 100,790 160,805 220,750 280,770 340,720 400,745 460,700 520,735 580,690 650,710" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  <polyline points="720,820 780,800 840,790 900,775 960,785 1020,760 1080,770 1140,730 1200,750 1260,720 1360,740" fill="none" stroke="#22c55e" stroke-width="3"/>
+  <text x="20" y="895" fill="#9ca3af" font-family="sans-serif" font-size="13">Illustrative capture based on the provisioned SP Lab observability dashboard</text>
+</svg>

@@ -1,91 +1,190 @@
-# Arista Infrahub SP Lab
+# Arista Infrahub SR-MPLS / EVPN Lab
 
-Containerlab topology for an SR-MPLS service provider underlay.
+This repository builds an SR-MPLS service-provider lab with Containerlab,
+Infrahub as source of truth, EOS configuration automation, and telemetry.
 
-- Provider AS: **65500**
-- Customer ASes: **65001-65004**
-- Core P routers: IS-IS Level-2 and SR-MPLS; no BGP
-- PE and RR routers: IS-IS, SR-MPLS and iBGP
-- PE routers: eBGP to customer ASes
+Topology highlights:
 
-## Generate Infrahub data
+- Provider AS 65500
+- Core P routers: IS-ISIS Level-2 and SR-MPLS
+- PEs and RRs: IS-IS, SR-MPLS, and iBGP
+- PEs: eBGP to customer ASes 65501-65504
+- EVPN point-to-point services: 101 and 102
+- Telemetry: gNMIc, Prometheus, Grafana, Alloy, Loki
 
-```bash
-cd infrahub
-python generate_lab_data.py
+## Prerequisites
+
+- Linux host with Docker and Containerlab
+- `uv` for the Python environment
+- Access to the Infrahub instance (the lab address is `192.168.1.10`)
+- EOS/container images and Cisco IOL images required by `containerlab/clab.yml`
+- Network access to the management subnet `172.20.20.0/24`
+
+Create a private root `.env` from the credentials supplied for the lab:
+
+```dotenv
+INFRAHUB_ADDRESS=http://192.168.1.10:8000
+INFRAHUB_API_TOKEN=<token>
+INFRAHUB_DEFAULT_BRANCH=main
+GRAFANA_USER=<grafana-user>
+GRAFANA_PASSWORD=<grafana-password>
 ```
 
-Load the schemas and YAML object data using Infrahub's schema and object import workflow.
+Do not commit `.env`. It contains credentials. For Grafana running in this lab,
+credentials are initialized only when the Grafana database is created.
 
-## Render and deploy
+## Step 1: Start and verify the topology
+
+Generate the topology/telemetry derived files and deploy Containerlab:
 
 ```bash
-cd automation
-python deploy.py
+cd arista-infrahub-splab
+uv run python telemetry/generate_topology.py
+containerlab deploy -t containerlab/clab.yml
+containerlab inspect -t containerlab/clab.yml
 ```
 
-Set `INFRAHUB_ADDRESS`, `INFRAHUB_API_TOKEN`, `EOS_USERNAME`, and `EOS_PASSWORD` as needed.
+Verify that EOS, telemetry, and customer nodes are running.
 
-## EVPN inventory
+![Running lab containers and EOS CLI](/docs/images/lab-running.svg)
 
-The EVPN schema is `infrahub/schemas/routing-evpn/routing_evpn.yml`; the
-two point-to-point service objects are in `infrahub/data/12_routing_evpn_services.yml`.
-Load the schema before the objects. These objects describe intent only: the
-current templates do not yet render or deploy EVPN.
+## Step 2: Load schemas and data into Infrahub
 
-## Telemetry and syslog
-
-The telemetry services are deployed as nodes in `containerlab/clab.yml` on the
-existing `sp_lab_mgmt` network. They collect EOS OpenConfig interface counters,
-interface state, CPU, memory and BGP neighbors with gNMIc, and receive EOS
-syslog via Alloy and Loki. Loki uses `telemetry/loki.yml` for its local filesystem
-configuration. The provisioned Grafana dashboard has dark-theme
-operational summaries, device/interface variables, topology and interface
-state, a port faceplate, throughput, errors, CPU and memory, BGP neighbors and
-EOS syslog. The interactive SVG shows outbound traffic on each EOS end of a
-link; click a line or rate to filter the device and interface panels. Gray
-links have no EOS telemetry. Colors indicate absolute traffic rates, not link
-utilization. The cabled-port table and faceplate show live state. Grafana
-installs the Flow panel plugin on startup, which requires internet access.
-Device and interface selectors filter the relevant panels; syslog
-is filtered by the hostname reported by EOS. cEOS resource statistics may
-describe shared host resources. BGP data requires BGP to be configured and
-exposed by EOS. Panels show no data when a subscription is unavailable; the
-dashboard does not infer IS-IS or EVPN state from configuration.
-
-Create a private root `.env` file containing `EOS_USERNAME`,
-`EOS_PASSWORD`, `GRAFANA_USER` and `GRAFANA_PASSWORD` (Grafana credentials
-are set only on initial database creation). Do not use production credentials:
-this lab uses plaintext gNMI and syslog on its management network. Start the
-lab before the telemetry stack:
+Source the private environment file and generate the Infrahub YAML objects:
 
 ```bash
-python telemetry/generate_topology.py
 set -a
 . ./.env
 set +a
-containerlab deploy -t containerlab/clab.yml
+
+cd infrahub
+uv run python generate_lab_data.py
 ```
 
-Grafana listens on http://localhost:3001, Prometheus on
-http://localhost:9091 and Loki on http://localhost:3101. The dashboard refreshes
-every 10 seconds. Regenerate the topology SVG, Flow mappings and Prometheus
-rules after changing `containerlab/clab.yml`. New node names also need
-coordinates in `telemetry/generate_topology.py`:
+Load schemas in a dependency-safe order, then load the YAML object files.
+The exact Infrahub CLI depends on the installed Infrahub version; example:
 
 ```bash
-python telemetry/generate_topology.py
-docker restart prometheus
+infrahubctl schema load schemas/traditional-infrastructure-sot/dcim.yml
+infrahubctl schema load schemas/routing.yml
+infrahubctl schema load schemas/routing-evpn/routing_evpn.yml
+
+for file in data/*.yml; do
+  infrahubctl object load "$file"
+done
 ```
 
-EOS devices must have `logging vrf management host 172.20.20.234`; the
-automation template includes it. Apply the updated configuration to existing
-EOS devices for syslog to reach Alloy; remove an obsolete logging destination
-separately if needed. The Alloy address is reserved in the Containerlab
-topology and must be free on `sp_lab_mgmt`. This logging configuration applies
-to EOS devices, not the Cisco IOL nodes.
+Load `13_backbone_devices_group.yml` after `DcimDevice` objects exist. The file
+creates `Backbone_Devices` and assigns P, PE, and RR devices as members:
 
-After changing the gNMIc or Prometheus configuration, restart the corresponding
-Containerlab containers (`docker restart gnmic prometheus`). Grafana reloads the
-provisioned dashboard automatically. The collector replaces EOS timestamps
-with receipt time because EOS can return old timestamps for unchanged state.
+```bash
+infrahubctl object load infrahub/data/13_backbone_devices_group.yml
+```
+
+If the group already exists, update its members in the Infrahub UI or import
+workflow instead of creating a duplicate. The automation and `.infrahub.yml`
+artifact target refer to `Backbone_Devices`.
+
+## Step 3: Load the EVPN schema and services
+
+The EVPN schema is `infrahub/schemas/routing-evpn/routing_evpn.yml`.
+The two intended point-to-point services are in
+`infrahub/data/12_routing_evpn_services.yml`:
+
+| Service | EVI | PEs |
+|---|---:|---|
+| client1-client3 | 101 | pe1/pe3 |
+| client2-client4 | 102 | pe2/pe4 |
+
+Load the schema before the objects:
+
+```bash
+infrahubctl schema load infrahub/schemas/routing-evpn/routing_evpn.yml
+infrahubctl object load infrahub/data/12_routing_evpn_services.yml
+```
+
+Verify the objects in Infrahub at `http://192.168.1.10:8000`.
+
+## Step 4: Render EOS configuration
+
+The device GraphQL query includes EVPN services and endpoint devices.
+`automation/templates/evpn.j2` renders VLAN/EVI and route-target configuration
+for the PE containing the matching endpoint. It is included from
+`automation/templates/arista.j2`.
+
+Create or refresh the Infrahub artifact definition from the repository config:
+
+```bash
+infrahubctl repo add arista-infrahub-splab .
+```
+
+Then use the deployment workflow:
+
+```bash
+cd automation
+uv run python deploy.py
+```
+
+Set `EOS_USERNAME` and `EOS_PASSWORD` in the private environment if they differ
+from the lab defaults used by `deploy.py`. Review/rendered artifacts before
+deployment and validate EVPN syntax for the installed EOS release.
+
+EVPN MPLS support depends on EOS feature licensing and platform support. The
+template is intended for EOS EVPN/MPLS L2 point-to-point services and should
+be tested in a maintenance window or lab before production use.
+
+## Step 5: Start or verify telemetry
+
+After the topology is deployed, start the telemetry stack if it is managed
+outside Containerlab:
+
+```bash
+docker restart gnmic prometheus loki alloy grafana
+```
+
+The ports in this lab are:
+
+| Service | URL |
+|---|---|
+| Infrahub | http://192.168.1.10:8000 |
+| Grafana | http://192.168.1.10:3001 |
+| Prometheus | http://192.168.1.10:9091 |
+| Loki | http://192.168.1.10:3101 |
+
+The Grafana dashboard refreshes every 10 seconds. Device and interface
+variables filter relevant panels. Open:
+
+`http://192.168.1.10:3001/d/sp-lab/arista-sp-lab-7c-observability`
+
+![Grafana telemetry dashboard](/docs/images/grafana-observability.svg)
+
+EOS syslog is collected by Alloy and queried through Loki. The dashboard has
+EOS log-volume and EOS syslog panels.
+
+![Grafana EOS syslog](/docs/images/grafana-eos-syslog.svg)
+
+EOS syslog must target Alloy:
+
+```text
+logging vrf management host 172.20.20.234
+```
+
+This is included in the automation base template for EOS nodes. Apply an
+updated configuration to existing nodes if they were created before logging
+was added. Remove an obsolete logging destination separately if necessary.
+The Alloy address is reserved on `sp_lab_mgmt`.
+
+## Useful checks
+
+```bash
+containerlab inspect -t containerlab/clab.yml
+docker exec pe1 Cli -c "show hostname"
+docker exec pe1 Cli -c "show bgp evpn summary"
+docker exec pe1 Cli -c "show vlan"
+docker restart gnmic prometheus
+```
+
+gNMIc and Prometheus data should appear on Grafana after collectors are
+running. Syslog should appear after EOS sends records to Alloy. cEOS resource
+statistics may represent shared host resources. BGP panels require an exposed
+EOS BGP neighbor subscription.

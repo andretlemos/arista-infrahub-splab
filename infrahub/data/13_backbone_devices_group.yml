@@ -1,0 +1,19 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: CoreStandardGroup
+  data:
+    - name: Backbone_Devices
+      label: Backbone Devices
+      description: Provider and route-reflector devices managed by the lab automation
+      members:
+        - p1
+        - p2
+        - p3
+        - p4
+        - pe1
+        - pe2
+        - pe3
+        - pe4
+        - rr1
+        - rr2

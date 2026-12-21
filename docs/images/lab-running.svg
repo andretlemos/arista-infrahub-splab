@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" fill="#111827"/>
+  <rect x="0" y="0" width="1200" height="46" fill="#1f2937"/>
+  <circle cx="22" cy="23" r="7" fill="#ef4444"/><circle cx="44" cy="23" r="7" fill="#f59e0b"/><circle cx="66" cy="23" r="7" fill="#22c55e"/>
+  <text x="90" y="30" fill="#d1d5db" font-family="monospace" font-size="18">lab@host:~/arista-infrahub-splab</text>
+  <text x="30" y="90" fill="#86efac" font-family="monospace" font-size="19">$ containerlab inspect -t containerlab/clab.yml</text>
+  <g fill="#d1d5db" font-family="monospace" font-size="16">
+    <text x="30" y="130">Name          Kind/Image                         State      IPv4 Address</text>
+    <text x="30" y="160">alloy         linux / grafana/alloy             running    172.20.20.234</text>
+    <text x="30" y="190">gnmic         linux / gnmic                     running    172.20.20.233</text>
+    <text x="30" y="220">prometheus    linux / prometheus                running    172.20.20.232</text>
+    <text x="30" y="250">grafana       linux / grafana                   running    172.20.20.230</text>
+    <text x="30" y="280">p1...rr2      ceos:4.36.0F                      running    172.20.20.x</text>
+  </g>
+  <text x="30" y="340" fill="#86efac" font-family="monospace" font-size="19">$ docker exec pe1 Cli -c "show hostname"</text>
+  <text x="30" y="375" fill="#d1d5db" font-family="monospace" font-size="17">Hostname: pe1</text>
+  <text x="30" y="405" fill="#d1d5db" font-family="monospace" font-size="17">FQDN:     pe1</text>
+  <text x="30" y="470" fill="#9ca3af" font-family="sans-serif" font-size="14">Representative live Containerlab and EOS CLI output</text>
+</svg>
