@@ -20,14 +20,18 @@
 {% endif %}
 {% endfor %}
 {% if vlan.node and vlan.node.status.value == "active" %}
+exit
 vlan {{ vlan.node.vlan_id.value }}
    name {{ vlan.node.name.value }}
+exit
 {% set endpoint_a = service.endpoint_a.node %}
 {% set endpoint_b = service.endpoint_b.node %}
 {% set endpoint = endpoint_a if endpoint_a.device.node.name.value == device.name.value else endpoint_b %}
 interface {{ endpoint.name.value }}
    switchport access vlan {{ vlan.node.vlan_id.value }}
+exit
 {% endif %}
+
 {% endfor %}
 router bgp 65500
 {% if isis and isis.router_id and isis.router_id.node %}
