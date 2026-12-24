@@ -3,17 +3,47 @@ kind: Object
 spec:
   kind: CoreStandardGroup
   data:
-    - name: Backbone_Devices
-      label: Backbone Devices
-      description: Provider and route-reflector devices managed by the lab automation
-      members:
-        - p1
-        - p2
-        - p3
-        - p4
-        - pe1
-        - pe2
-        - pe3
-        - pe4
-        - rr1
-        - rr2
+  - name: Backbone_Devices
+    label: Backbone Devices
+    description: Provider and route-reflector devices managed by the lab automation
+    members:
+    - kind: DcimDevice
+      data:
+        name: p1
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: p2
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: p3
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: p4
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: pe1
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: pe2
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: pe3
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: pe4
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: rr1
+        location: sp-lab
+    - kind: DcimDevice
+      data:
+        name: rr2
+        location: sp-lab

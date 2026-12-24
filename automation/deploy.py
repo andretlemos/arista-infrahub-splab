@@ -5,6 +5,8 @@ from nornir_infrahub.plugins.inventory.infrahub import InfrahubInventory
 from nornir_infrahub.plugins.tasks import get_artifact
 from nornir_napalm.plugins.tasks import napalm_configure
 from nornir_rich.functions import print_result
+from nornir_rich.progress_bar import RichProgressBar
+
 
 InventoryPluginRegister.register("InfrahubInventory", InfrahubInventory)
 
@@ -31,5 +33,6 @@ def deploy_infrahub_artifact(task):
     task.run(task=napalm_configure, configuration=arttifact[0].result,replace=False)
 
 backbone = nr.filter(filter_func=lambda h: "Backbone_Devices" in h.groups)
-results = backbone.run(task=deploy_infrahub_artifact)
+nr_with_process = backbone.with_processors([RichProgressBar()])
+results = nr_with_process.run(task=deploy_infrahub_artifact)
 print_result(results)

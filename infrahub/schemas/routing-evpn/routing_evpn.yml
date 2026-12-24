@@ -53,3 +53,9 @@ nodes:
         cardinality: one
         optional: false
         identifier: evpn_service__endpoint_b
+      - name: vlan
+        peer: IpamVLAN
+        kind: Attribute
+        cardinality: one
+        optional: false
+        identifier: evpn_service__vlan

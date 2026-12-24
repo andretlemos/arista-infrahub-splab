@@ -9,19 +9,25 @@
 {% set ns.local_services = ns.local_services + [service] %}
 {% endif %}
 {% endfor %}
-
+!
 {% if ns.local_services %}
-
+!
 {% for service in ns.local_services %}
-vlan {{ service.evi.value }}
-   name EVPN-{{ service.evi.value }}
-
+{% set vlan = namespace(node=none) %}
+{% for vlan_edge in vlan_edges %}
+{% if vlan_edge.node.vlan_id.value == service.evi.value %}
+{% set vlan.node = vlan_edge.node %}
+{% endif %}
+{% endfor %}
+{% if vlan.node and vlan.node.status.value == "active" %}
+vlan {{ vlan.node.vlan_id.value }}
+   name {{ vlan.node.name.value }}
 {% set endpoint_a = service.endpoint_a.node %}
 {% set endpoint_b = service.endpoint_b.node %}
 {% set endpoint = endpoint_a if endpoint_a.device.node.name.value == device.name.value else endpoint_b %}
 interface {{ endpoint.name.value }}
-   switchport access vlan {{ service.evi.value }}
-
+   switchport access vlan {{ vlan.node.vlan_id.value }}
+{% endif %}
 {% endfor %}
 router bgp 65500
 {% if isis and isis.router_id and isis.router_id.node %}

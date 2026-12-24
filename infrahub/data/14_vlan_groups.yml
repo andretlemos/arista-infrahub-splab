@@ -1,0 +1,8 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamVLANGroup
+  data:
+  - name: AS65500-EVPN
+    description: EVPN VLAN domains for AS 65500 backbone services
+    scope: sp-lab

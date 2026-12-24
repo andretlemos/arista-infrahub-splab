@@ -118,17 +118,17 @@ dump_yaml("00_site_and_vrf.yml", "LocationSite", [
 dump_yaml("00_organization.yml", "OrganizationProvider", [
     {"name": "Arista SP Lab"}
 ])
-dump_yaml("00_manufacturer.yml", "OrganizationManufacturer", [
+dump_yaml("00a_manufacturer.yml", "OrganizationManufacturer", [
     {"name": "Arista", "description": "Arista Networks"}
 ])
-dump_yaml("00_platform.yml", "DcimPlatform", [
+dump_yaml("00c_platform.yml", "DcimPlatform", [
     {
         "name": "EOS",
         "description": "Arista EOS",
         "manufacturer": "Arista",
     }
 ])
-dump_yaml("00_device_types.yml", "DcimDeviceType", [
+dump_yaml("00b_device_types.yml", "DcimDeviceType", [
     {
         "name": "cEOS",
         "description": "Containerized EOS lab router",
@@ -196,7 +196,7 @@ for name, desc, mgmt, loopback, *rest in provider_devices:
     virt_data.append({"device": name, "name": "Loopback0", "role": "core", "status": "active", "mpls_enabled": False})
 for number in range(1, 5):
     phys_data.append({"device": f"pe{number}", "name": "Ethernet3", "role": "customer", "status": "active", "mpls_enabled": False})
-    phys_data.append({"device": f"pe{number}", "name": "Ethernet4", "role": "customer", "status": "active", "mpls_enabled": True})
+    phys_data.append({"device": f"pe{number}", "name": "Ethernet4", "role": "customer", "status": "active", "mpls_enabled": False})
 
 dump_yaml("03_interfaces_physical.yml", "InterfacePhysical", phys_data)
 dump_yaml("04_interfaces_virtual.yml", "InterfaceVirtual", virt_data)
@@ -222,8 +222,6 @@ for number in range(1, 5):
         })
         ip_data.append({"address": ipv6_link(2, number, endpoint), "description": f"AS{65500 + number} to client{number}"})
     ip_data.append({"address": f"3fff:10:2:{number}::1/64", "description": f"AS{65500 + number} Loopback0 IPv6"})
-    ip_data.append({"address": f"10.2.{number + 3}.{20 + number}/24", "description": f"{f'pe{number}'} client LAN", "interface": [f"pe{number}", "Ethernet4"]})
-    ip_data.append({"address": f"3fff:10:2:{number + 3}::{number + 14}/64", "description": f"{f'pe{number}'} client LAN IPv6", "interface": [f"pe{number}", "Ethernet4"]})
 dump_yaml("05_ip_addresses.yml", "IpamIPAddress", ip_data)
 
 cable_data = []
@@ -298,7 +296,13 @@ dump_yaml("10b_routing_autonomous_systems.yml", "RoutingAutonomousSystem", [
         "description": "Containerlab service provider AS",
         "organization": "Arista SP Lab",
         "location": "sp-lab",
-        "devices": [name for name, *_rest in provider_devices],
+        "devices": [
+            {
+                "kind": "DcimDevice",
+                "data": {"name": name, "location": "sp-lab"},
+            }
+            for name, *_rest in provider_devices
+        ],
     },
     *[
         {
@@ -385,5 +389,70 @@ for pe_number in range(1, 5):
         })
 
 dump_yaml("11_routing_bgp_sessions.yml", "RoutingBGPSession", bgp_session_data)
+
+dump_yaml("16_routing_evpn_services.yml", "RoutingEVPNService", [
+    {
+        "name": "client1-client3",
+        "description": "EVPN point-to-point service between client1 and client3",
+        "evi": 101,
+        "route_target": "65500:101",
+        "endpoint_a_service_id": 1,
+        "endpoint_b_service_id": 2,
+        "endpoint_a": ["pe1", "Ethernet4"],
+        "endpoint_b": ["pe3", "Ethernet4"],
+        "vlan": "EVPN-101",
+    },
+    {
+        "name": "client2-client4",
+        "description": "EVPN point-to-point service between client2 and client4",
+        "evi": 102,
+        "route_target": "65500:102",
+        "endpoint_a_service_id": 1,
+        "endpoint_b_service_id": 2,
+        "endpoint_a": ["pe2", "Ethernet4"],
+        "endpoint_b": ["pe4", "Ethernet4"],
+        "vlan": "EVPN-102",
+    },
+])
+
+dump_yaml("13_backbone_devices_group.yml", "CoreStandardGroup", [
+    {
+        "name": "Backbone_Devices",
+        "label": "Backbone Devices",
+        "description": "Provider and route-reflector devices managed by the lab automation",
+        "members": [
+            {
+                "kind": "DcimDevice",
+                "data": {"name": name, "location": "sp-lab"},
+            }
+            for name in ("p1", "p2", "p3", "p4", "pe1", "pe2", "pe3", "pe4", "rr1", "rr2")
+        ],
+    }
+])
+
+dump_yaml("14_vlan_groups.yml", "IpamVLANGroup", [
+    {
+        "name": "AS65500-EVPN",
+        "description": "EVPN VLAN domains for AS 65500 backbone services",
+        "scope": "sp-lab",
+    }
+])
+
+dump_yaml("15_evpn_vlans.yml", "IpamVLAN", [
+    {
+        "name": "EVPN-101",
+        "description": "Point-to-point EVPN service between client1 and client3",
+        "vlan_id": 101,
+        "status": "active",
+        "vlan_group": "AS65500-EVPN",
+    },
+    {
+        "name": "EVPN-102",
+        "description": "Point-to-point EVPN service between client2 and client4",
+        "vlan_id": 102,
+        "status": "active",
+        "vlan_group": "AS65500-EVPN",
+    },
+])
 
 print("Regenerated complete lab data in infrahub/data/")

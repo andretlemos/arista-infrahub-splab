@@ -64,15 +64,20 @@ uv run python generate_lab_data.py
 Load schemas in a dependency-safe order, then load the YAML object files.
 The exact Infrahub CLI depends on the installed Infrahub version; example:
 
-```bash
-infrahubctl schema load schemas/traditional-infrastructure-sot/dcim.yml
-infrahubctl schema load schemas/routing.yml
-infrahubctl schema load schemas/routing-evpn/routing_evpn.yml
+> [!IMPORTANT]
+> Keep the Infrahub server and `infrahub-sdk[ctl]` on compatible releases.
+> A server reporting 1.12.2 with SDK/CLI 1.24.0 can fail while resolving internal
+> schemas (for example `InternalIPPrefixAvailable`) even though project schemas
+> and built-in schemas such as `CoreStandardGroup` exist. Upgrade or downgrade
+> the server/CLI together; do not mix 1.12.x and 1.24.x releases.
 
-for file in data/*.yml; do
-  infrahubctl object load "$file"
-done
+```bash
+./load_lab.sh
 ```
+
+`load_lab.sh` loads the traditional schemas together, then routing schemas and
+objects in dependency-safe order. Run it from the repository or from `infrahub/`;
+it changes into the `infrahub` directory itself.
 
 Load `13_backbone_devices_group.yml` after `DcimDevice` objects exist. The file
 creates `Backbone_Devices` and assigns P, PE, and RR devices as members:
@@ -89,7 +94,7 @@ artifact target refer to `Backbone_Devices`.
 
 The EVPN schema is `infrahub/schemas/routing-evpn/routing_evpn.yml`.
 The two intended point-to-point services are in
-`infrahub/data/12_routing_evpn_services.yml`:
+`infrahub/data/16_routing_evpn_services.yml`:
 
 | Service | EVI | PEs |
 |---|---:|---|
@@ -100,7 +105,9 @@ Load the schema before the objects:
 
 ```bash
 infrahubctl schema load infrahub/schemas/routing-evpn/routing_evpn.yml
-infrahubctl object load infrahub/data/12_routing_evpn_services.yml
+infrahubctl object load infrahub/data/14_vlan_groups.yml
+infrahubctl object load infrahub/data/15_evpn_vlans.yml
+infrahubctl object load infrahub/data/16_routing_evpn_services.yml
 ```
 
 Verify the objects in Infrahub at `http://192.168.1.10:8000`.

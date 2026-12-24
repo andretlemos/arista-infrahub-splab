@@ -167,7 +167,7 @@ nodes:
         identifier: device__primary_address
         order_weight: 1500
       - name: interface
-        peer: InterfaceLayer3
+        peer: DcimInterface
         kind: Attribute
         cardinality: one
         optional: true

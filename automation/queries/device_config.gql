@@ -143,4 +143,18 @@ query DeviceConfig($device_name: String!) {
       }
     }
   }
+  IpamVLAN {
+    edges {
+      node {
+        name { value }
+        vlan_id { value }
+        status { value }
+        vlan_group {
+          node {
+            name { value }
+          }
+        }
+      }
+    }
+  }
 }

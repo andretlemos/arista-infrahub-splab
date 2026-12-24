@@ -1,0 +1,15 @@
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamVLAN
+  data:
+  - name: EVPN-101
+    description: Point-to-point EVPN service between client1 and client3
+    vlan_id: 101
+    status: active
+    vlan_group: AS65500-EVPN
+  - name: EVPN-102
+    description: Point-to-point EVPN service between client2 and client4
+    vlan_id: 102
+    status: active
+    vlan_group: AS65500-EVPN

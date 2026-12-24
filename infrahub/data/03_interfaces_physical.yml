@@ -242,7 +242,7 @@ spec:
     name: Ethernet4
     role: customer
     status: active
-    mpls_enabled: true
+    mpls_enabled: false
   - device: pe2
     name: Ethernet3
     role: customer
@@ -252,7 +252,7 @@ spec:
     name: Ethernet4
     role: customer
     status: active
-    mpls_enabled: true
+    mpls_enabled: false
   - device: pe3
     name: Ethernet3
     role: customer
@@ -262,7 +262,7 @@ spec:
     name: Ethernet4
     role: customer
     status: active
-    mpls_enabled: true
+    mpls_enabled: false
   - device: pe4
     name: Ethernet3
     role: customer
@@ -272,4 +272,4 @@ spec:
     name: Ethernet4
     role: customer
     status: active
-    mpls_enabled: true
+    mpls_enabled: false

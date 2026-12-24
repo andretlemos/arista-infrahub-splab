@@ -531,16 +531,6 @@ spec:
     description: AS65501 to client1
   - address: 3fff:10:2:1::1/64
     description: AS65501 Loopback0 IPv6
-  - address: 10.2.4.21/24
-    description: pe1 client LAN
-    interface:
-    - pe1
-    - Ethernet4
-  - address: 3fff:10:2:4::15/64
-    description: pe1 client LAN IPv6
-    interface:
-    - pe1
-    - Ethernet4
   - address: 10.1.0.78/30
     description: pe2 to AS65502
     interface: &id002
@@ -559,16 +549,6 @@ spec:
     description: AS65502 to client2
   - address: 3fff:10:2:2::1/64
     description: AS65502 Loopback0 IPv6
-  - address: 10.2.5.22/24
-    description: pe2 client LAN
-    interface:
-    - pe2
-    - Ethernet4
-  - address: 3fff:10:2:5::16/64
-    description: pe2 client LAN IPv6
-    interface:
-    - pe2
-    - Ethernet4
   - address: 10.1.0.82/30
     description: pe3 to AS65503
     interface: &id003
@@ -587,16 +567,6 @@ spec:
     description: AS65503 to client3
   - address: 3fff:10:2:3::1/64
     description: AS65503 Loopback0 IPv6
-  - address: 10.2.6.23/24
-    description: pe3 client LAN
-    interface:
-    - pe3
-    - Ethernet4
-  - address: 3fff:10:2:6::17/64
-    description: pe3 client LAN IPv6
-    interface:
-    - pe3
-    - Ethernet4
   - address: 10.1.0.86/30
     description: pe4 to AS65504
     interface: &id004
@@ -615,13 +585,3 @@ spec:
     description: AS65504 to client4
   - address: 3fff:10:2:4::1/64
     description: AS65504 Loopback0 IPv6
-  - address: 10.2.7.24/24
-    description: pe4 client LAN
-    interface:
-    - pe4
-    - Ethernet4
-  - address: 3fff:10:2:7::18/64
-    description: pe4 client LAN IPv6
-    interface:
-    - pe4
-    - Ethernet4

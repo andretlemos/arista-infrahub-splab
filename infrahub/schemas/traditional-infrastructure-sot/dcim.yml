@@ -136,7 +136,7 @@ generics:
     include_in_menu: false
     relationships:
       - name: connected_endpoints
-        peer: DcimEndpoint
+        peer: DcimInterface
         kind: Attribute
         cardinality: many
         optional: true

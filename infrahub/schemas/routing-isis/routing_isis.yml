@@ -110,7 +110,7 @@ nodes:
         cardinality: one
         optional: false
       - name: interface
-        peer: InterfaceLayer3
+        peer: DcimInterface
         kind: Attribute
         cardinality: one
         optional: false
