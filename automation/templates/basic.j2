@@ -1,18 +1,17 @@
 hostname {{ device.name.value }}
-!
+
 ip routing
 ipv6 unicast-routing
-!
+
 mpls ip
-!
+
 lldp run
-!
+
 logging vrf management host 172.20.20.234
-!
+
 clock timezone America/Sao_Paulo
 ntp server 200.160.7.186 prefer
 ntp server 186.192.158.147
-!
+
 ip name-server vrf default 9.9.9.9
 ip name-server vrf default 8.8.8.8
-!

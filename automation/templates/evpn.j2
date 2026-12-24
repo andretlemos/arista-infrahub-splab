@@ -9,9 +9,9 @@
 {% set ns.local_services = ns.local_services + [service] %}
 {% endif %}
 {% endfor %}
-!
+
 {% if ns.local_services %}
-!
+
 {% for service in ns.local_services %}
 {% set vlan = namespace(node=none) %}
 {% for vlan_edge in vlan_edges %}
@@ -47,4 +47,3 @@ router bgp 65500
       redistribute learned
 {% endfor %}
 {% endif %}
-!
